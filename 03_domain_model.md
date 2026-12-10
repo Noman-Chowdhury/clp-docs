@@ -50,13 +50,13 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 - Price is **copied** into the line; later price changes never change old orders.
 
 ### Task (pickup or delivery job)
-`type ('pickup'|'delivery'), pickup_request_id? | order_id?, assigned_to (user), scheduled_date, slot_id?, status (see 06), fail_reason?, done_at?`
+`type ('pickup'|'delivery'), pickup_request_id? | order_id?, assigned_to (user), scheduled_date, slot_id?, status (see 06), fail_reason? ('not_home'|'phone_off'|'wrong_address'|'other'), fail_note?, done_at?`
 
 ### Handover
 `order_id, task_id, receiver_type ('customer'|'guard'|'neighbour'|'family'), receiver_name?, qty_handed, photo_path?, at`
 
 ### Payment
-`order_id? (null for old-due collection), customer_id, method ('cash'|'bkash'|'nagad'|'bank'), kind ('advance'|'at_delivery'|'due_collection'), amount_tk, status ('received'|'pending'), collected_by (user)?, bkash_ref?, confirmed_by?, confirmed_at?`
+`order_id? (null for old-due collection), customer_id, method ('cash'|'bkash'|'nagad'|'bank'), kind ('advance'|'at_delivery'|'due_collection'), amount_tk, status ('received'|'pending'|'cancelled'), collected_by (user)?, bkash_ref?, confirmed_by?, confirmed_at?`
 
 ### CashSettlement (day-end)
 `user_id (delivery man), date, expected_tk, handed_tk, difference_tk, note?, received_by (owner)`

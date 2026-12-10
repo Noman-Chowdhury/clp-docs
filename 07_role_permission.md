@@ -1,0 +1,37 @@
+# 07 — Role permissions
+
+Status: Draft v0.1 · 10 Dec 2026
+
+✓ allowed · own = only own records / assigned tasks · — denied (API returns 403; other shop's data returns 404).
+
+| Action | Owner | Counter | Delivery man | Customer |
+|---|---|---|---|---|
+| Log in | ✓ | ✓ | ✓ | ✓ (OTP) |
+| View dashboard / day-end | ✓ | — | — | — |
+| Settings: shop, charges, slots, token | ✓ | — | — | — |
+| Price list: view | ✓ | ✓ | ✓ | ✓ |
+| Price list: edit | ✓ | — | — | — |
+| Staff: add / role / disable | ✓ | — | — | — |
+| Customer: create / view / search | ✓ | ✓ | own tasks' customers | own |
+| Customer: edit | ✓ | ✓ | — | own (name, addresses) |
+| Pickup request: create | ✓ | ✓ | — | own |
+| Pickup request: assign / reassign | ✓ | ✓ | — | — |
+| Pickup request: cancel | ✓ | ✓ | — | own, before converted |
+| Order: create (count) | ✓ | ✓ | own pickup tasks | — |
+| Order: view | ✓ | ✓ | own tasks | own |
+| Order: edit lines before processing | ✓ | ✓ | own, until shop check | — |
+| Order: edit lines after processing starts | ✓ | — | — | — |
+| Order: cancel | ✓ | — | — | — |
+| Count check at shop | ✓ | ✓ | — | — |
+| Resolve count mismatch | ✓ | — | — | — |
+| Move processing status | ✓ | ✓ | — | — |
+| Assign delivery | ✓ | ✓ | — | — |
+| Deliver (handover) | ✓ | ✓ (at shop) | own tasks | — |
+| Record cash / bKash-later / due at delivery | ✓ | ✓ | own tasks | — |
+| Confirm bKash pending | ✓ | — | — | — |
+| Day-end: record cash received | ✓ | — | — | — |
+| See own cash in hand | ✓ | — | own | — |
+| Reports, due list | ✓ | due list only | — | own due |
+| Audit log | ✓ | — | — | — |
+
+Implementation: Laravel Policies per model + a `BelongsToShop` global scope. Every row of this table needs a feature test per role (see testing rules).

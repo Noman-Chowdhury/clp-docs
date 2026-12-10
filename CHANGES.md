@@ -1,0 +1,20 @@
+# Changes
+
+Requirements will change (client feedback, pilot). That is expected. Every change follows the same path so docs, code and tests stay in step.
+
+## Flow
+
+1. **Write a CR** below: what, why, who asked, date.
+2. **Update the docs** it touches (requirements, rules, states, roles, screens). Mark removed items `Removed (CR-nn)`; never reuse IDs.
+3. **Update `09_rtm.md`** rows for the affected requirements (status → Changed).
+4. **Implement with the normal flow** in `clp` (implement → tests → code-reviewer → PR). The PR names the CR.
+5. **Demo to the client**, then mark the CR Done.
+
+Small wording or UI-only changes: a one-line CR is enough.
+
+## Log
+
+| CR | Date | Change | Asked by | Docs touched | Status |
+|---|---|---|---|---|---|
+| CR-01 | 10 Dec 2026 | Customer can list clothes and quantities when asking for pickup (estimate only) | Noman | 01 (REQ-PK-02), 02 (SCR-21), 05 (BR-08) | In docs |
+| CR-02 | 10 Dec 2026 | Order/count screen shows whose order it is (customer card) | Noman | 01 (REQ-OR-02), 02 (SCR-02) | In docs |

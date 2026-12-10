@@ -1,0 +1,81 @@
+# 02 — Basic design (screens)
+
+Status: Draft v0.1 · 10 Dec 2026 · Design canvas: https://claude.ai/artifact/GMW2aT1bhXFjsoc4PF4fJF
+
+All screens are phone-first (390 px wide). Owner screens also work on a laptop.
+Canvas artboard names are given in brackets.
+
+## Staff app
+
+### SCR-01 Today's tasks — delivery man [Main]
+- Header: date, delivery man name, online/offline dot.
+- Counters: pickups, deliveries, cash in hand.
+- Task cards (pickup = blue, delivery = green): address, slot or token, amount due, call button, main action.
+- Done tasks greyed with result ("Delivered · Guard Karim · Cash 820").
+- Bottom nav: Today, New order, My cash, Profile.
+- Reqs: REQ-PK-05, REQ-NT-01.
+
+### SCR-02 Count clothes / new order [OrderNew]
+- Header: title, token (assigned on save, shown as next number).
+- Customer card: name · phone (if known), "Old/New", address, source + customer's estimate.
+- Category tabs → service chips → item rows with − / + steppers; unit shown for kuchi / sq ft.
+- Damage / note field (photo optional).
+- Footer: item count, delivery date, total, Save.
+- Reqs: REQ-OR-01..04, REQ-PK-02.
+
+### SCR-03 Order saved [OrderDone]
+- Confirmation, line items, total, delivery date, payment "at delivery", note.
+- Actions: send slip on WhatsApp, print slip, next task.
+- Reqs: REQ-OR-05.
+
+### SCR-04 Count check at shop — counter [ShopCheck]
+- Orders arriving from delivery men; for each, per-line shop count vs home count.
+- Match → "Send to work". Mismatch → flagged, owner informed.
+- Reqs: REQ-CK-01, REQ-CK-02.
+
+### SCR-05 Work board — counter [Process]
+- Tabs: Washing · Ironing · Ready (with counts). Cards: token, lines, note, delivery date (overdue red).
+- One action per card to move to the next step.
+- Reqs: REQ-PR-01, REQ-PR-02.
+
+### SCR-06 Deliver — delivery man [Delivery]
+- Token, address, count, amount.
+- "Who received": Customer / Guard / Neighbour / Family + name.
+- Payment: Cash / bKash later / Due, with what happens next.
+- Preview of the WhatsApp message to the customer. Button: Delivered. Secondary: Failed (reason).
+- Reqs: REQ-DL-02..04, REQ-PY-01, REQ-NT-02.
+
+### SCR-07 Day-end — owner [DayEnd]
+- Tiles: orders today, delivered, cash received, bKash pending.
+- Per delivery man: handed in / expected, match or difference.
+- bKash pending list with "Received" action.
+- Customer due total → due list.
+- Reqs: REQ-DE-01..03, REQ-PY-03.
+
+### SCR-08..12 Owner management (not on canvas yet)
+- SCR-08 Orders list + search + filters.
+- SCR-09 Customers list + detail (orders, due).
+- SCR-10 Staff (add, role, disable).
+- SCR-11 Price list (category × item × service × unit) — built with Filament.
+- SCR-12 Settings (shop profile, delivery charge, urgent %, slots, token start).
+
+## Customer app
+
+### SCR-20 Home [CustHome]
+- "Pickup chai" main action, active orders with progress, past orders, price list, WhatsApp shop.
+- Reqs: REQ-PK-01, REQ-CU-03.
+
+### SCR-21 Ask for pickup [CustPickup]
+- Address (saved, changeable), time slot, optional item estimate with steppers and estimated total ("final after counting"), note.
+- Reqs: REQ-PK-01, REQ-PK-02.
+
+### SCR-22 Track order [CustTrack]
+- Timeline: requested → picked up (count, by whom) → checked at shop → in process → ready → delivered.
+- Bill lines and total; payment info; WhatsApp shop.
+- Reqs: REQ-NT-02, REQ-PY-01.
+
+## Shared UI rules
+- Touch targets ≥ 44 px; primary action bottom, thumb reach.
+- Numbers in Latin digits by default (setting for Bangla digits later).
+- Loading: skeletons, never blank screens. Actions: optimistic, with undo where safe.
+- Offline banner when no network; queued actions show "will sync".

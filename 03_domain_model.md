@@ -1,0 +1,79 @@
+# 03 — Domain model
+
+Status: Draft v0.1 · 10 Dec 2026
+
+Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `created_at`, `updated_at`. Money is an **integer in taka** (`*_tk`). Times stored UTC, shown Asia/Dhaka. Soft delete only where noted.
+
+## Entities
+
+### Shop (tenant)
+`name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, settings (json)`
+
+### User (staff)
+`shop_id, name, phone (unique per shop), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`
+
+### Customer
+`shop_id, name?, phone? (unique per shop when present), note?, created_via ('app'|'staff')`
+- Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present.
+
+### CustomerAddress
+`customer_id, floor?, house, road?, block?, area ('Bashundhara R/A' default), landmark?, note?, is_default`
+
+### Category
+`name_en, name_bn, sort, is_active`
+
+### Service
+`name_en, name_bn, sort, is_active`
+
+### Item
+`category_id, name_en, name_bn, unit ('piece'|'kuchi'|'sqft'|'set'), sort, is_active`
+
+### ItemPrice
+`item_id, service_id, price_tk` — unique (`item_id`, `service_id`). No row = service not offered for that item.
+
+### TimeSlot
+`label_en, label_bn, start_time, end_time, sort, is_active`
+
+### PickupRequest
+`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, qty}]), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted)`
+
+### Order
+`token (int, unique per shop), customer_id, address_id, pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`
+
+### OrderLine
+`order_id, item_id, service_id, unit, qty_home (int|decimal for sqft), qty_shop?, unit_price_tk (copied at save), line_total_tk`
+- Price is **copied** into the line; later price changes never change old orders.
+
+### Task (pickup or delivery job)
+`type ('pickup'|'delivery'), pickup_request_id? | order_id?, assigned_to (user), scheduled_date, slot_id?, status (see 06), fail_reason?, done_at?`
+
+### Handover
+`order_id, task_id, receiver_type ('customer'|'guard'|'neighbour'|'family'), receiver_name?, qty_handed, photo_path?, at`
+
+### Payment
+`order_id? (null for old-due collection), customer_id, method ('cash'|'bkash'|'nagad'|'bank'), kind ('advance'|'at_delivery'|'due_collection'), amount_tk, status ('received'|'pending'), collected_by (user)?, bkash_ref?, confirmed_by?, confirmed_at?`
+
+### CashSettlement (day-end)
+`user_id (delivery man), date, expected_tk, handed_tk, difference_tk, note?, received_by (owner)`
+
+### OrderEvent (history)
+`order_id, from_status, to_status, by_user?, by_customer?, at, data (json)` — append-only.
+
+### AuditLog
+`actor_type, actor_id, action, subject_type, subject_id, before (json), after (json), at, ip` — append-only.
+
+## Key relations
+
+```
+Shop 1─* User, Customer, Category, Service, Item, Order, …
+Customer 1─* CustomerAddress, PickupRequest, Order, Payment
+PickupRequest 0..1─1 Order
+Order 1─* OrderLine, Task, Handover, Payment, OrderEvent
+Item *─* Service through ItemPrice
+```
+
+## Indexes (minimum)
+- `orders (shop_id, status, due_date)`, `orders (shop_id, token)` unique
+- `tasks (shop_id, assigned_to, scheduled_date, status)`
+- `payments (shop_id, status, method)`
+- `customers (shop_id, phone)`; `customer_addresses (house, road, block)`

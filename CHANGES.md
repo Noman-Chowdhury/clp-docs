@@ -21,3 +21,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-03 | 10 Dec 2026 | Staff phone is unique across all shops (was per shop), so phone + password login finds the shop without a shop choice | Noman | 03 (User), open-questions (OQ-11..17) | In docs |
 | CR-04 | 10 Dec 2026 | Bangla names (`name_bn`) optional for category, service and item; UI falls back to English (client price list is English only) | Noman | 03 (Category, Service, Item), open-questions (OQ-19..21) | In docs |
 | CR-05 | 10 Dec 2026 | New shop setting "default area" (`settings.default_area`), pre-fills Area on new addresses | Noman | 03 (Shop, CustomerAddress), open-questions (OQ-28) | In docs |
+| CR-06 | 10 Dec 2026 | New shop setting "slip width" (`settings.slip_width_mm`, 58 or 80 mm); work board gets a "New" tab; Washing cards can skip ironing | Noman | 02 (SCR-05), 03 (Shop), open-questions (OQ-05, OQ-31, OQ-32) | In docs |

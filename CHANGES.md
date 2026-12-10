@@ -20,4 +20,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-02 | 10 Dec 2026 | Order/count screen shows whose order it is (customer card) | Noman | 01 (REQ-OR-02), 02 (SCR-02) | In docs |
 | CR-03 | 10 Dec 2026 | Staff phone is unique across all shops (was per shop), so phone + password login finds the shop without a shop choice | Noman | 03 (User), open-questions (OQ-11..17) | In docs |
 | CR-04 | 10 Dec 2026 | Bangla names (`name_bn`) optional for category, service and item; UI falls back to English (client price list is English only) | Noman | 03 (Category, Service, Item), open-questions (OQ-19..21) | In docs |
-| CR-05 | 10 Dec 2026 | New shop setting "default area" (`settings.default_area`), pre-fills Area on new addresses | Noman (assumed, OQ-28) | 03 (Shop, CustomerAddress), open-questions (OQ-28) | In docs |
+| CR-05 | 10 Dec 2026 | New shop setting "default area" (`settings.default_area`), pre-fills Area on new addresses | Noman | 03 (Shop, CustomerAddress), open-questions (OQ-28) | In docs |

@@ -8,6 +8,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 
 ### Shop (tenant)
 `name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, settings (json)`
+- `settings.default_area`: pre-filled area for new addresses (OQ-28; Laundry Room: 'Bashundhara R/A').
 
 ### User (staff)
 `shop_id, name, phone (unique across all shops, CR-03), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`
@@ -18,7 +19,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 - Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present.
 
 ### CustomerAddress
-`customer_id, floor?, house, road?, block?, area ('Bashundhara R/A' default), landmark?, note?, is_default`
+`customer_id, floor?, house, road?, block?, area (default from `shop.settings.default_area`, OQ-28), landmark?, note?, is_default`
 
 ### Category
 `name_en, name_bn?, sort, is_active`

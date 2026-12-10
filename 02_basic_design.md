@@ -34,8 +34,8 @@ Canvas artboard names are given in brackets.
 - Reqs: REQ-CK-01, REQ-CK-02.
 
 ### SCR-05 Work board — counter [Process]
-- Tabs: Washing · Ironing · Ready (with counts). Cards: token, lines, note, delivery date (overdue red).
-- One action per card to move to the next step.
+- Tabs: New · Washing · Ironing · Ready (with counts; New = `received`, OQ-31). Cards: token, lines, note, delivery date (overdue red, OQ-36).
+- One main action per card to move to the next step. New: "Start washing" / "Iron only". Washing: "Send to iron" / "Ready, no iron" (OQ-32). Ready: "Send ready message" (WhatsApp, OQ-35).
 - Reqs: REQ-PR-01, REQ-PR-02.
 
 ### SCR-06 Deliver — delivery man [Delivery]

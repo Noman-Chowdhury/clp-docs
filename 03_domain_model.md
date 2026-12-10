@@ -9,6 +9,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 ### Shop (tenant)
 `name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, settings (json)`
 - `settings.default_area`: pre-filled area for new addresses (OQ-28; Laundry Room: 'Bashundhara R/A').
+- `settings.slip_width_mm`: 58 or 80, default 58; printed slip width (OQ-05).
 
 ### User (staff)
 `shop_id, name, phone (unique across all shops, CR-03), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`

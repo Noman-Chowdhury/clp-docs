@@ -8,7 +8,7 @@ Agents must not guess these. Each answer becomes a doc change (see `CHANGES.md`)
 | OQ-02 | On the price list, does "**" mean "not offered" or "price on request"? "–"? | Client | BR-03 |
 | OQ-03 | Curtains: confirm price per kuchi (slip "36x30" = 36 kuchi × 30 tk?) | Client | BR-04, item units |
 | OQ-04 | Lost or damaged clothes: what compensation rule? | Client | Handover / claims (later) |
-| OQ-05 | Slip: thermal print at the shop, WhatsApp only, or both? Printer model? | Client | REQ-OR-05 |
+| OQ-05 | Slip: thermal print at the shop, WhatsApp only, or both? Printer model? | **Decided** (Noman, 10 Dec 2026): both. Print through the browser; paper width is a shop setting (`settings.slip_width_mm`: 58 or 80, default 58). Printer model not needed. | REQ-OR-05 |
 | OQ-06 | Customer login by SMS OTP needs an SMS gateway (cost per SMS). Use OTP over WhatsApp later, or SMS now? Which provider? | Noman + client | REQ-AU-03 |
 | OQ-07 | Do all delivery men have Android phones with data? | Client | REQ-NT-01, REQ-SY-02 |
 | OQ-08 | Time slots for pickup (e.g. 9–12, 4–7)? | Client | TimeSlot seed |
@@ -34,3 +34,11 @@ Agents must not guess these. Each answer becomes a doc change (see `CHANGES.md`)
 | OQ-28 | Address "area" default ('Bashundhara R/A' in 03) is shop-specific. Where does it come from? | **Decided** (Noman, 10 Dec 2026): a shop setting "default area" (owner admin), seeded as "Bashundhara R/A" for Laundry Room; the new-customer form pre-fills it. | REQ-CU-02, REQ-ST-05 |
 | OQ-29 | How far can the delivery date be set (REQ-OR-04)? | **Decided** (Noman, 10 Dec 2026): today up to 60 days ahead (Asia/Dhaka). Default per BR-16. | REQ-OR-04, BR-16 |
 | OQ-30 | 03 Order has both `note` and `damage_note`, but SCR-02 has one "Damage or note" field. Which column does it fill? | **Decided** (Noman, 10 Dec 2026): the SCR-02 field fills `note`; `damage_note` stays empty until the damage-photo slice (OQ-25) adds a separate damage entry. The damage photo is optional, never required to save an order. | REQ-OR-03 |
+| OQ-31 | Walk-in orders are saved `received`, but SCR-05 has only Washing · Iron · Ready. Where do they wait? | **Decided** (Noman, 10 Dec 2026): a fourth tab "New" (received). A New card has "Start washing" and "Iron only" (06: iron-only skips washing). | REQ-PR-01 |
+| OQ-32 | 06 allows `washing → ready` when the service needs no ironing, but services have no such flag. How is ironing skipped? | **Decided** (Noman, 10 Dec 2026): Washing cards show "Send to iron" (main) and a smaller "Ready, no iron". No catalog flag. | REQ-PR-01 |
+| OQ-33 | Send slip / ready message on WhatsApp when the customer has no phone? | **Decided** (Noman, 10 Dec 2026): open WhatsApp with the text and no number (`wa.me/?text=`); the counter picks the chat. | REQ-OR-05, REQ-NT-02 |
+| OQ-34 | What does the slip say? | Assumed: shop name and phone, token, date, address, each line `item (service) qty × price = total`, urgent charge and delivery charge when > 0, total, delivery date, note, slip footer. Shop's default language, Latin digits. Same text for WhatsApp and print. Confirm. | REQ-OR-05 |
+| OQ-35 | What does the "ready" WhatsApp message say, and is it sent automatically? | Assumed: "{shop}: order #{token} is ready. Total {total} tk." in the shop's default language. Sent by one tap on a Ready card (Phase 1 has no API, REQ-NT-02); never automatic. Confirm. | REQ-PR-02, REQ-NT-02 |
+| OQ-36 | "Overdue highlighted" (REQ-PR-01): which delivery dates are red? | Assumed: before today = "Late", today = "Today", tomorrow = "Tomorrow" (canvas shows "Kal delivery" red), all red; later dates grey with the weekday. Shop timezone. Confirm. | REQ-PR-01 |
+| OQ-37 | Work board order and undo? | Assumed: each tab sorted by delivery date, then token; 50 per page. No undo of a step: 06 has no backward transition. Confirm. | REQ-PR-01 |
+| OQ-38 | How do owner and counter reach the work board? | Assumed: their bottom nav is Today · New order · Work · Profile ("My cash" stays for the delivery man). Confirm. | REQ-PR-01, SCR-05 |

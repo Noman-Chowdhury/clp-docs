@@ -1,0 +1,69 @@
+category,item,unit,laundry_wash,dry_clean,steam_iron,iron_hanger
+Household,Baby Blanket,piece,120,180,,
+Household,Bath Towel,piece,70,120,,
+Household,Bed Cover,piece,110,150,,
+Household,Bed Sheet,piece,100,150,,
+Household,Pillow Cover,piece,35,50,,
+Household,Blanket Double,piece,**,450,,
+Household,Blanket Single,piece,**,350,,
+Household,Comforter (Large),piece,**,400,,
+Household,Comforter (Small),piece,**,320,,
+Household,Curtain Belt,piece,50,**,,
+Household,Curtain Pelmet,kuchi,30,60,,
+Household,Curtain Regular,kuchi,25,50,,
+Household,Cushion Cover,piece,40,60,,
+Household,Duvet/Comforter/Blanket Cover,piece,120,150,,
+Household,Katha,piece,120,150,,
+Household,Sofa Cover,piece,60,100,,
+Household,Prayer Mat,piece,60,80,,
+Household,Carpet,sqft,**,35,,
+Household,Mosquito Net,piece,100,**,,
+Household,Curtain Top,piece,150,150,,
+Household,Apron,piece,50,70,,
+Men,Shirt,piece,50,70,10,40
+Men,Pant,piece,50,70,10,40
+Men,T-Shirt,piece,50,70,10,-
+Men,Panjabi (Cotton),piece,50,70,15,40
+Men,Panjabi (Silk),piece,70,80,15,40
+Men,Paijama,piece,50,70,15,-
+Men,Sweater,piece,90,100,30,60
+Men,Jacket,piece,120,180,40,80
+Men,Safari Safi,piece,120,180,60,100
+Men,Blazer,piece,**,200,70,120
+Men,Waist Coat,piece,80,120,50,80
+Men,Lungi,piece,50,**,10,-
+Men,Sherwani,piece,**,250,120,-
+Men,Sleeping Suit,piece,100,**,30,-
+Men,Hoodie,piece,90,100,40,80
+Men,Jacket (Leather),piece,120,270,**,-
+Men,Jump Suit,piece,100,150,30,-
+Men,Baby Dress (2 pcs),set,45,60,20,-
+Men,Jubba,piece,90,120,35,65
+Men,Tie,piece,50,60,10,-
+Men,Socks,piece,30,**,10,-
+Men,Muffler,piece,30,**,10,-
+Men,Vest Sando Genji,piece,30,-,10,-
+Men,Underwear,piece,30,**,10,-
+Men,Beanie Cap,piece,50,60,10,-
+Men,Fatua,piece,50,60,10,-
+Women,Kameez,piece,50,70,10,40
+Women,Kameez (Heavy),piece,70,120,10,70
+Women,Skirt,piece,70,100,10,-
+Women,Saree (Jamdani),piece,120,210,80,110
+Women,Saree (Banarasi),piece,**,220,80,110
+Women,Saree (Katan),piece,**,220,80,110
+Women,Saree (Chiffon/Georgette),piece,**,220,80,110
+Women,Saree (Cotton),piece,120,180,80,110
+Women,Saree (Silk),piece,**,220,80,110
+Women,Shawl,piece,90,120,40,-
+Women,Scarf,piece,50,70,10,-
+Women,Ladies Top,piece,50,70,10,-
+Women,Blouse,piece,50,**,10,-
+Women,Borkka,piece,70,100,40,70
+Women,Dupatta/Orna,piece,50,60,10,-
+Women,Lehenga,piece,**,400,**,-
+Women,Jacket,piece,**,120,30,90
+Women,Maxi,piece,50,**,30,-
+Women,Hijab,piece,50,70,10,-
+Women,Sleeping Suit,piece,50,**,30,-
+Women,Frock,piece,70,100,25,-

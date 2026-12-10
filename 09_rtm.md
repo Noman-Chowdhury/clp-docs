@@ -10,7 +10,7 @@ Filled in as work proceeds. The code reviewer checks that every requirement touc
 | REQ-AU-02 | SCR-10 (API only, OQ-12) | 07 "Staff", OQ-13..15 | `GET/POST /api/v1/staff`, `PATCH /api/v1/staff/{id}/role`, `PATCH /api/v1/staff/{id}/active`, `PUT /api/v1/staff/{id}/password` | back `tests/Feature/Auth/StaffTest.php`, `tests/Feature/Auth/ActiveUserTest.php`, `tests/Feature/Shop/SetupTest.php` | In review |
 | REQ-AU-03 | Customer login | — | | | Not started (OQ-06) |
 | REQ-AU-04 | all | BR-17..19, 07 | | | Not started |
-| REQ-ST-01..06 | SCR-11, SCR-12 | BR-01..06 | | | Not started |
+| REQ-ST-01..06 | SCR-11, SCR-12 (Filament `/admin`) | BR-01, BR-03, BR-04, CR-04, OQ-19..21 | `GET /api/v1/price-list`; settings via Filament | | In progress |
 | REQ-CU-01..03 | SCR-09, SCR-02 | — | | | Not started |
 | REQ-PK-01..02 | SCR-21 | 06 §1, BR-08 | | | Not started |
 | REQ-PK-03..04 | SCR-08 | 06 §1, §5 | | | Not started |

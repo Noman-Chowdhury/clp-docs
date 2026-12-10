@@ -21,13 +21,15 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `customer_id, floor?, house, road?, block?, area ('Bashundhara R/A' default), landmark?, note?, is_default`
 
 ### Category
-`name_en, name_bn, sort, is_active`
+`name_en, name_bn?, sort, is_active`
 
 ### Service
-`name_en, name_bn, sort, is_active`
+`name_en, name_bn?, sort, is_active`
 
 ### Item
-`category_id, name_en, name_bn, unit ('piece'|'kuchi'|'sqft'|'set'), sort, is_active`
+`category_id, name_en, name_bn?, unit ('piece'|'kuchi'|'sqft'|'set'), sort, is_active`
+
+- `name_bn` is optional for Category, Service and Item; the UI falls back to `name_en` (CR-04). Nothing is deleted; `is_active = false` hides it.
 
 ### ItemPrice
 `item_id, service_id, price_tk` — unique (`item_id`, `service_id`). No row = service not offered for that item.

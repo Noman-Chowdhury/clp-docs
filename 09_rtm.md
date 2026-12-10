@@ -17,13 +17,13 @@ Filled in as work proceeds. The code reviewer checks that every requirement touc
 | REQ-PK-03..04 | SCR-08 | 06 §1, §5 | | | Not started |
 | REQ-PK-05 | SCR-01 | BR-17 | | | Not started |
 | REQ-OR-01..04 | SCR-02 (walk-in, counter/owner) | BR-01..07, BR-16, 06 §2, OQ-24, OQ-25, OQ-27, OQ-29, OQ-30 | `GET /api/v1/orders/new`, `POST /api/v1/orders`, `GET /api/v1/orders/{order}` | back `tests/Feature/Order/WalkInOrderTest.php`, `tests/Feature/Order/OrderReadTest.php`, `tests/Feature/Order/OrderStateMachineTest.php`, `tests/Unit/Order/OrderPricingTest.php`, `tests/Feature/Shop/TokenStartTest.php`; front `src/features/orders/*.test.ts(x)`, `src/features/today/TodayScreen.test.tsx`; e2e `e2e/tests/walkin-order.spec.ts`. Later: counting at the home by the delivery man (REQ-PK), damage photo (OQ-25), WhatsApp/print on the saved screen (REQ-OR-05) | Done |
-| REQ-OR-05 | SCR-03 | — | | | Not started |
+| REQ-OR-05 | SCR-03 (saved screen), slip print page | OQ-05, OQ-33, OQ-34, CR-06 | `GET /api/v1/orders/{order}/slip` | back `tests/Feature/Order/OrderSlipTest.php`, `tests/Feature/Shop/ShopSettingsTest.php`, `tests/Feature/Admin/ShopSettingsPageTest.php`; front `src/features/orders/OrderDoneScreen.test.tsx`, `src/features/orders/SlipPrintScreen.test.tsx`; e2e `e2e/tests/work-board.spec.ts` | In review |
 | REQ-OR-06..07 | SCR-08 | BR-10, 06 §2 | | | Not started |
 | REQ-CK-01..02 | SCR-04 | BR-09, 06 §2 | | | Not started |
-| REQ-PR-01..02 | SCR-05 | 06 §2 | | | Not started |
+| REQ-PR-01..02 | SCR-05 (work board) | 06 §2, OQ-31, OQ-32, OQ-35..38, CR-06 | `GET /api/v1/orders/board`, `POST /api/v1/orders/{order}/move` | back `tests/Feature/Order/WorkBoardTest.php`; front `src/features/orders/WorkBoardScreen.test.tsx`, `src/lib/format.test.ts`, `src/features/today/TodayScreen.test.tsx`; e2e `e2e/tests/work-board.spec.ts` | In review |
 | REQ-DL-01..04 | SCR-06 | BR-11, 06 §2, §5 | | | Not started |
 | REQ-PY-01..04 | SCR-06, SCR-07 | BR-12..14, 06 §3, §4 | | | Not started |
 | REQ-DE-01..03 | SCR-07 | BR-15, BR-20 | | | Not started |
-| REQ-NT-01..02 | SCR-01, 03, 06 | — | | | Not started |
+| REQ-NT-01..02 | SCR-01, 03, 05, 06 | OQ-35 | REQ-NT-02 "ready": `ready_message` in `GET /api/v1/orders/board` and `POST /api/v1/orders/{order}/move` | back `tests/Feature/Order/WorkBoardTest.php` (ready message en/bn, no phone); front `src/features/orders/WorkBoardScreen.test.tsx`; e2e `e2e/tests/work-board.spec.ts`. Later: REQ-NT-01, other REQ-NT-02 messages | Partial (ready message in review) |
 | REQ-RP-02 | SCR-09 | BR-14 | | | Not started |
 | REQ-SY-01..06 | all | BR-19, BR-20 | | | Not started |

@@ -20,7 +20,7 @@ Filled in as work proceeds. The code reviewer checks that every requirement touc
 | REQ-OR-05 | SCR-03 (saved screen), slip print page | OQ-05, OQ-33, OQ-34, CR-06 | `GET /api/v1/orders/{order}/slip` | back `tests/Feature/Order/OrderSlipTest.php`, `tests/Feature/Shop/ShopSettingsTest.php`, `tests/Feature/Admin/ShopSettingsPageTest.php`; front `src/features/orders/OrderDoneScreen.test.tsx`, `src/features/orders/SlipPrintScreen.test.tsx`; e2e `e2e/tests/work-board.spec.ts` | In review |
 | REQ-OR-06..07 | SCR-08 | BR-10, 06 §2 | | | Not started |
 | REQ-CK-01..02 | SCR-04 | BR-09, 06 §2 | | | Not started |
-| REQ-PR-01..02 | SCR-05 (work board) | 06 §2, OQ-31, OQ-32, OQ-35..38, CR-06 | `GET /api/v1/orders/board`, `POST /api/v1/orders/{order}/move` | back `tests/Feature/Order/WorkBoardTest.php`; front `src/features/orders/WorkBoardScreen.test.tsx`, `src/lib/format.test.ts`, `src/features/today/TodayScreen.test.tsx`; e2e `e2e/tests/work-board.spec.ts` | In review |
+| REQ-PR-01..02 | SCR-05 (work board) | 06 §2, OQ-31, OQ-32, OQ-35..38, CR-06 | `GET /api/v1/orders/board`, `POST /api/v1/orders/{order}/move` | back `tests/Feature/Order/WorkBoardTest.php`; front `src/features/orders/WorkBoardScreen.test.tsx`, `src/lib/format.test.ts`, `src/features/today/TodayScreen.test.tsx`; e2e `e2e/tests/work-board.spec.ts`. Later: delivery list on ready (REQ-DL-01); the Ready tab lists ready orders until then | Partial (board in review) |
 | REQ-DL-01..04 | SCR-06 | BR-11, 06 §2, §5 | | | Not started |
 | REQ-PY-01..04 | SCR-06, SCR-07 | BR-12..14, 06 §3, §4 | | | Not started |
 | REQ-DE-01..03 | SCR-07 | BR-15, BR-20 | | | Not started |

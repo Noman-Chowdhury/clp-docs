@@ -14,3 +14,11 @@ Agents must not guess these. Each answer becomes a doc change (see `CHANGES.md`)
 | OQ-08 | Time slots for pickup (e.g. 9–12, 4–7)? | Client | TimeSlot seed |
 | OQ-09 | Unclaimed orders: how long kept, any storage charge? | Client | Later |
 | OQ-10 | Final hosting after build (stay on Noman's cPanel or client's own)? | Client | Deploy |
+| OQ-11 | Login lockout (REQ-AU-01): what is the counter keyed on? | **Decided** (Noman, 10 Dec 2026): per account (normalized phone). 5 failures in 15 min → locked 15 min. Plus a per-IP limit of 20 login requests/min. | REQ-AU-01 |
+| OQ-12 | Where does staff management (REQ-AU-02) live first? | **Decided** (Noman, 10 Dec 2026): API only in Slice 0; SCR-10 UI later, once designed. | REQ-AU-02, SCR-10 |
+| OQ-13 | May the owner disable or demote themselves? | **Decided** (Noman, 10 Dec 2026): no → 422. | REQ-AU-02 |
+| OQ-14 | Can a disabled staff member be re-enabled? | **Decided** (Noman, 10 Dec 2026): yes, disable is a toggle. | REQ-AU-02 |
+| OQ-15 | How does new staff get a password? | **Decided** (Noman, 10 Dec 2026): owner sets it (min 8 chars) and tells them. Owner can reset it; a reset, role change or disable logs that user out. | REQ-AU-02 |
+| OQ-16 | Phone format for login and storage? | Assumed: Bangladesh mobile `01[3-9]XXXXXXXX`, `+880`/`880` prefix accepted and normalized to 11 digits. Confirm. | REQ-AU-01, REQ-CU-* |
+| OQ-17 | Login screen design (not on canvas) and session length ("survives app restart")? | Assumed: login uses Main artboard's colours/type; session 30 days, renewed on use. Confirm or add a canvas artboard. | REQ-AU-01 |
+| OQ-18 | PHP 8.6 or 8.5? (ADR-002 allows 8.5) | **Decided** (Noman, 10 Dec 2026): PHP 8.5 everywhere (Docker, CI, cPanel) for now. No coverage driver (pcov, Xdebug) compiles on 8.6 yet, and the 80% coverage gate needs one. Revisit when pcov supports 8.6. | Docker, CI, deploy |

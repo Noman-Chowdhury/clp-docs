@@ -18,3 +18,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 |---|---|---|---|---|---|
 | CR-01 | 10 Dec 2026 | Customer can list clothes and quantities when asking for pickup (estimate only) | Noman | 01 (REQ-PK-02), 02 (SCR-21), 05 (BR-08) | In docs |
 | CR-02 | 10 Dec 2026 | Order/count screen shows whose order it is (customer card) | Noman | 01 (REQ-OR-02), 02 (SCR-02) | In docs |
+| CR-03 | 10 Dec 2026 | Staff phone is unique across all shops (was per shop), so phone + password login finds the shop without a shop choice | Noman | 03 (User), open-questions (OQ-11..17) | In docs |

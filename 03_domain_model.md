@@ -10,7 +10,8 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, settings (json)`
 
 ### User (staff)
-`shop_id, name, phone (unique per shop), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`
+`shop_id, name, phone (unique across all shops, CR-03), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`
+- Staff log in with phone + password and no shop choice, so the phone identifies the shop. Phone stored normalized as `01XXXXXXXXX` (OQ-16).
 
 ### Customer
 `shop_id, name?, phone? (unique per shop when present), note?, created_via ('app'|'staff')`

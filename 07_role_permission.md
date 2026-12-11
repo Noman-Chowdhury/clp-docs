@@ -17,6 +17,8 @@ Status: Draft v0.1 · 10 Dec 2026
 | Pickup request: create | ✓ | ✓ | — | own |
 | Pickup request: assign / reassign | ✓ | ✓ | — | — |
 | Pickup request: cancel | ✓ | ✓ | — | own, before converted |
+| Pickup task: mark failed (OQ-67) | — | — | own | — |
+| Turn on push notifications (OQ-70) | ✓ | ✓ | ✓ | — |
 | Order: create (count) | ✓ | ✓ | own pickup tasks | — |
 | Order: view | ✓ | ✓ | own tasks | own |
 | Order: edit lines before processing | ✓ | ✓ | own, until shop check | — |

@@ -29,8 +29,10 @@ Status: Draft v0.1 · 10 Dec 2026
 | Deliver (handover) | ✓ | ✓ (at shop) | own tasks | — |
 | Record cash / bKash-later / due at delivery | ✓ | ✓ | own tasks | — |
 | Confirm bKash pending | ✓ | — | — | — |
-| Day-end: record cash received | ✓ | — | — | — |
+| Record advance / collect old due | ✓ | ✓ (bKash, Nagad, bank → pending) | own tasks' customers, cash (CR-08) | — |
+| Day-end: record cash received (from delivery men and counters) | ✓ | — | — | — |
 | See own cash in hand | ✓ | — | own | — |
+| Customer due screen (orders, due) | ✓ | ✓ | — | own |
 | Reports, due list | ✓ | due list only | — | own due |
 | Audit log | ✓ | — | — | — |
 

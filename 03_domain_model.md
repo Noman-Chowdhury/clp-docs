@@ -58,8 +58,11 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 ### Payment
 `order_id? (null for old-due collection), customer_id, method ('cash'|'bkash'|'nagad'|'bank'), kind ('advance'|'at_delivery'|'due_collection'), amount_tk, status ('received'|'pending'|'cancelled'), collected_by (user)?, bkash_ref?, confirmed_by?, confirmed_at?`
 
+### PaymentAllocation (CR-08)
+`payment_id, order_id, amount_tk` — how a received old-due payment (`order_id` empty) is spread over orders, oldest first (OQ-52, OQ-61). An order's paid amount = its own received payments + its allocations.
+
 ### CashSettlement (day-end)
-`user_id (delivery man), date, expected_tk, handed_tk, difference_tk, note?, received_by (owner)`
+`user_id (delivery man or counter), date, since? (previous hand-in time), expected_tk, handed_tk, difference_tk, note?, received_by (owner)` — several a day (OQ-54, OQ-58).
 
 ### OrderEvent (history)
 `order_id, from_status, to_status, by_user?, by_customer?, at, data (json)` — append-only.

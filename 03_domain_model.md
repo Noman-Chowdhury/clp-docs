@@ -10,6 +10,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, settings (json)`
 - `settings.default_area`: pre-filled area for new addresses (OQ-28; Laundry Room: 'Bashundhara R/A').
 - `settings.slip_width_mm`: 58 or 80, default 58; printed slip width (OQ-05).
+- `host`: the shop's web address for the customer app (subdomain or own domain, unique, OQ-78, CR-11).
 
 ### User (staff)
 `shop_id, name, phone (unique across all shops, CR-03), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`
@@ -17,7 +18,10 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 
 ### Customer
 `shop_id, name?, phone? (unique per shop when present), note?, created_via ('app'|'staff')`
-- Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present.
+- Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present: a code over WhatsApp, then a session on the shop's address (OQ-77, OQ-78, CR-11).
+
+### CustomerOtp
+`phone, code_hash, expires_at, attempts, used_at?` — one login code (OQ-77). A new code for the phone ends the old one. Not tied to a customer: the customer is found or made when the code is right (OQ-79).
 
 ### CustomerAddress
 `customer_id, floor?, house, road?, block?, area (default from `shop.settings.default_area`, OQ-28), landmark?, note?, is_default`

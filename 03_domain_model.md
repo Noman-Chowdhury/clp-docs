@@ -44,7 +44,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `label_en, label_bn, start_time, end_time, sort, is_active`
 
 ### PickupRequest
-`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, qty}]), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted)`
+`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, item_name_en, item_name_bn, service_name_en, service_name_bn, qty, price_tk}] — names and price copied when asked, so later price or name changes do not alter it; never the bill, BR-08, OQ-80), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted)`
 
 ### Order
 `token (int, unique per shop), customer_id, address_id, pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`

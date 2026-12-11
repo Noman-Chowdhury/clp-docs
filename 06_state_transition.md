@@ -66,7 +66,7 @@ A `pending` bKash payment does not count as received until confirmed.
 | `assigned` | `done` | D (assignee) | Pickup: order saved. Delivery: order delivered |
 | `assigned` | `failed` | D (assignee) | Reason required |
 | `failed` | `assigned` | O, C | Reschedule |
-| `assigned`, `failed` | `cancelled` | S | Pickup task, when its pickup is cancelled (CR-10) |
+| `assigned`, `failed` | `cancelled` | O, C (with the pickup) | Pickup task, when its pickup is cancelled (CR-10) |
 
 ## Open
 - Partial delivery (some lines ready, some not) — OQ-01.

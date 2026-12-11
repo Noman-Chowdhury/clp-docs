@@ -51,7 +51,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 - Billed count = `qty_shop` when set (shop check or the owner's final count, OQ-68, OQ-69), else `qty_home` (CR-09).
 
 ### Task (pickup or delivery job)
-`type ('pickup'|'delivery'), pickup_request_id? | order_id?, assigned_to (user), scheduled_date, slot_id?, status (see 06), fail_reason? ('not_home'|'phone_off'|'wrong_address'|'other'), fail_note?, done_at?`
+`type ('pickup'|'delivery'), pickup_request_id? | order_id?, assigned_to (user), scheduled_date, slot_id?, status ('assigned'|'done'|'failed'|'cancelled', see 06 §5), fail_reason? ('not_home'|'phone_off'|'wrong_address'|'other'), fail_note?, done_at?`
 
 ### Handover
 `order_id, task_id, receiver_type ('customer'|'guard'|'neighbour'|'family'), receiver_name?, qty_handed, photo_path?, at`
@@ -61,6 +61,9 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 
 ### PaymentAllocation (CR-08)
 `payment_id, order_id, amount_tk` — how a received old-due payment (`order_id` empty) is spread over orders, oldest first (OQ-52, OQ-61). An order's paid amount = its own received payments + its allocations.
+
+### Refund (CR-10)
+`order_id, customer_id, payment_id?, method ('cash'|'bkash'|'nagad'|'bank'), amount_tk, reason?, refunded_by (user, owner), refunded_at` — money given back when an order is cancelled (OQ-75). The owner's money: not part of any hand-in (OQ-58); shown on day-end as "Refunded today".
 
 ### CashSettlement (day-end)
 `user_id (delivery man or counter), date, since? (previous hand-in time), expected_tk, handed_tk, difference_tk, note?, received_by (owner)` — several a day (OQ-54, OQ-58).

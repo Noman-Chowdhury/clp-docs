@@ -21,9 +21,10 @@ Status: Draft v0.1 · 10 Dec 2026
 | Turn on push notifications (OQ-70) | ✓ | ✓ | ✓ | — |
 | Order: create (count) | ✓ | ✓ | own pickup tasks | — |
 | Order: view | ✓ | ✓ | own tasks | own |
-| Order: edit lines before processing | ✓ | ✓ | own, until shop check | — |
-| Order: edit lines after processing starts | ✓ | — | — | — |
-| Order: cancel | ✓ | — | — | — |
+| Order: find by token, view history (OQ-76) | ✓ | ✓ | — | — |
+| Order: edit lines before processing (OQ-71..73) | ✓ | ✓ | own, until shop check | — |
+| Order: edit lines after processing starts, incl. after delivery (OQ-72) | ✓ | — | — | — |
+| Order: cancel, refund money on it (OQ-74, OQ-75) | ✓ | — | — | — |
 | Count check at shop | ✓ | ✓ | — | — |
 | Resolve count mismatch | ✓ | — | — | — |
 | Move processing status | ✓ | ✓ | — | — |

@@ -34,7 +34,7 @@ Roles: O owner · C counter · D delivery man (assigned) · U customer · S syst
 | `out_for_delivery` | `delivered` | D | Handover + payment choice (BR-11) |
 | `out_for_delivery` | `ready` | D, O | Failed delivery, reason required |
 | `ready` | `delivered` | C, O | Collected at shop (Handover type customer) |
-| `picked_up`, `received` | `cancelled` | O | Reason required |
+| `picked_up`, `received` | `cancelled` | O | Reason required; money refunded or released (OQ-74, OQ-75) |
 
 `delivered` is final for the clothes. Money is tracked separately (payment status), so an order can be `delivered` and `unpaid`.
 
@@ -66,6 +66,7 @@ A `pending` bKash payment does not count as received until confirmed.
 | `assigned` | `done` | D (assignee) | Pickup: order saved. Delivery: order delivered |
 | `assigned` | `failed` | D (assignee) | Reason required |
 | `failed` | `assigned` | O, C | Reschedule |
+| `assigned`, `failed` | `cancelled` | O, C (with the pickup) | Pickup task, when its pickup is cancelled (CR-10) |
 
 ## Open
 - Partial delivery (some lines ready, some not) — OQ-01.

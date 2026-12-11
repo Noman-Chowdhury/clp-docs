@@ -6,7 +6,7 @@ Status: Draft v0.1 · 10 Dec 2026
 
 | Action | Owner | Counter | Delivery man | Customer |
 |---|---|---|---|---|
-| Log in | ✓ | ✓ | ✓ | ✓ (OTP) |
+| Log in | ✓ | ✓ | ✓ | ✓ (WhatsApp code, OQ-77; on their shop's address, OQ-78) |
 | View dashboard / day-end | ✓ | — | — | — |
 | Settings: shop, charges, slots, token | ✓ | — | — | — |
 | Price list: view | ✓ | ✓ | ✓ | ✓ |
@@ -16,7 +16,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | Customer: edit | ✓ | ✓ | — | own (name, addresses) |
 | Pickup request: create | ✓ | ✓ | — | own |
 | Pickup request: assign / reassign | ✓ | ✓ | — | — |
-| Pickup request: cancel | ✓ | ✓ | — | own, before converted |
+| Pickup request: cancel | ✓ | ✓ | — | own, before converted (no reason, OQ-80) |
 | Pickup task: mark failed (OQ-67) | — | — | own | — |
 | Turn on push notifications (OQ-70) | ✓ | ✓ | ✓ | — |
 | Order: create (count) | ✓ | ✓ | own pickup tasks | — |

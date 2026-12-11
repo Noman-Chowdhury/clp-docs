@@ -61,18 +61,29 @@ Canvas artboard names are given in brackets.
 
 ## Customer app
 
+The customer app is at `/c` on the shop's web address (OQ-78).
+
+### SCR-19 Login (customer)
+- Phone number → "Send code" → 6-digit code from WhatsApp → Home. Resend after a minute (OQ-77).
+- Reqs: REQ-AU-03.
+
 ### SCR-20 Home [CustHome]
 - "Pickup chai" main action, active orders with progress, past orders, price list, WhatsApp shop.
 - Reqs: REQ-PK-01, REQ-CU-03.
 
 ### SCR-21 Ask for pickup [CustPickup]
 - Address (saved, changeable), time slot, optional item estimate with steppers and estimated total ("final after counting"), note.
-- Reqs: REQ-PK-01, REQ-PK-02.
+- Reqs: REQ-PK-01, REQ-PK-02. Details: OQ-80.
 
 ### SCR-22 Track order [CustTrack]
 - Timeline: requested → picked up (count, by whom) → checked at shop → in process → ready → delivered.
 - Bill lines and total; payment info; WhatsApp shop.
 - Reqs: REQ-NT-02, REQ-PY-01.
+- Details: OQ-81.
+
+### SCR-23 Profile (customer)
+- Name, addresses (add, change, default), language, logout (OQ-82).
+- Reqs: REQ-CU-04.
 
 ## Shared UI rules
 - Touch targets ≥ 44 px; primary action bottom, thumb reach.

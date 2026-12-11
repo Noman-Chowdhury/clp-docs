@@ -10,6 +10,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, settings (json)`
 - `settings.default_area`: pre-filled area for new addresses (OQ-28; Laundry Room: 'Bashundhara R/A').
 - `settings.slip_width_mm`: 58 or 80, default 58; printed slip width (OQ-05).
+- `host`: the shop's web address for the customer app (subdomain or own domain, unique, OQ-78, CR-11).
 
 ### User (staff)
 `shop_id, name, phone (unique across all shops, CR-03), password_hash, role ('owner'|'counter'|'delivery'), is_active, locale`
@@ -17,7 +18,10 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 
 ### Customer
 `shop_id, name?, phone? (unique per shop when present), note?, created_via ('app'|'staff')`
-- Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present.
+- Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present: a code over WhatsApp, then a session on the shop's address (OQ-77, OQ-78, CR-11).
+
+### CustomerOtp
+`phone, code_hash, expires_at, attempts, used_at?` — one login code (OQ-77). A new code for the phone ends the old one. Not tied to a customer: the customer is found or made when the code is right (OQ-79).
 
 ### CustomerAddress
 `customer_id, floor?, house, road?, block?, area (default from `shop.settings.default_area`, OQ-28), landmark?, note?, is_default`
@@ -40,7 +44,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `label_en, label_bn, start_time, end_time, sort, is_active`
 
 ### PickupRequest
-`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, qty}]), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted)`
+`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, item_name_en, item_name_bn, service_name_en, service_name_bn, qty, price_tk}] — names and price copied when asked, so later price or name changes do not alter it; never the bill, BR-08, OQ-80), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted)`
 
 ### Order
 `token (int, unique per shop), customer_id, address_id, pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`

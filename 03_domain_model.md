@@ -48,6 +48,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 ### OrderLine
 `order_id, item_id, service_id, unit, qty_home (int|decimal for sqft), qty_shop?, unit_price_tk (copied at save), line_total_tk`
 - Price is **copied** into the line; later price changes never change old orders.
+- Billed count = `qty_shop` when set (shop check or the owner's final count, OQ-68, OQ-69), else `qty_home` (CR-09).
 
 ### Task (pickup or delivery job)
 `type ('pickup'|'delivery'), pickup_request_id? | order_id?, assigned_to (user), scheduled_date, slot_id?, status (see 06), fail_reason? ('not_home'|'phone_off'|'wrong_address'|'other'), fail_note?, done_at?`
@@ -63,6 +64,9 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 
 ### CashSettlement (day-end)
 `user_id (delivery man or counter), date, since? (previous hand-in time), expected_tk, handed_tk, difference_tk, note?, received_by (owner)` — several a day (OQ-54, OQ-58).
+
+### PushSubscription (CR-09)
+`user_id, endpoint (unique), p256dh, auth, user_agent?` — one per device that turned notifications on (REQ-NT-01, OQ-70). Removed when the push service says it is gone.
 
 ### OrderEvent (history)
 `order_id, from_status, to_status, by_user?, by_customer?, at, data (json)` — append-only.

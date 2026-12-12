@@ -9,7 +9,7 @@ Canvas artboard names are given in brackets.
 
 ### SCR-01 Today's tasks — delivery man [Main]
 - Header: date, delivery man name, online/offline dot.
-- Counters: pickups, deliveries, cash in hand.
+- Counters: pickups, deliveries, cash in hand. On the owner's and counter's Today they count all delivery men together (OQ-92).
 - Task cards (pickup = blue, delivery = green): address, slot or token, amount due, call button, main action.
 - Done tasks greyed with result ("Delivered · Guard Karim · Cash 820").
 - Bottom nav: Today, New order, My cash, Profile.

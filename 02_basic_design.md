@@ -20,11 +20,11 @@ Canvas artboard names are given in brackets.
 - Customer card: name · phone (if known), "Old/New", address, source + customer's estimate.
 - Category tabs → service chips → item rows with − / + steppers; unit shown for kuchi / sq ft.
 - Damage / note field (photo optional).
-- Footer: item count, delivery date, total, Save.
+- Footer: item count, delivery date and urgent (pre-filled, changeable; two rows, Washing and Iron, when the count will make two orders, OQ-89, OQ-90), total, Save.
 - Reqs: REQ-OR-01..04, REQ-PK-02.
 
 ### SCR-03 Order saved [OrderDone]
-- Confirmation, line items, total, delivery date, payment "at delivery", note.
+- Confirmation, line items, total, delivery date, payment "at delivery", note. A split count shows both orders (tokens), each with its slip (OQ-89).
 - Actions: send slip on WhatsApp, print slip, next task.
 - Reqs: REQ-OR-05.
 

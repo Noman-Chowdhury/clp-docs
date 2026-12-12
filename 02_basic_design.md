@@ -78,6 +78,7 @@ The customer app is at `/c` on the shop's web address (OQ-78).
 
 ### SCR-22 Track order [CustTrack]
 - Timeline: requested → picked up (count, by whom) → checked at shop → in process → ready → delivered.
+- The "in process" step reads "Washing and ironing" ("ধোয়া আর আয়রন"); for an iron-only order (OQ-88: every line's service skips washing) it reads "Ironing" ("আয়রন").
 - Bill lines and total; payment info; WhatsApp shop.
 - Reqs: REQ-NT-02, REQ-PY-01.
 - Details: OQ-81.

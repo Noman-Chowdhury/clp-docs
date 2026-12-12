@@ -35,6 +35,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | Record advance / collect old due | ✓ | ✓ (bKash, Nagad, bank → pending) | own tasks' customers, cash (CR-08) | — |
 | Day-end: record cash received (from delivery men and counters) | ✓ | — | — | — |
 | See own cash in hand | ✓ | — | own | — |
+| See all delivery men's tasks today (OQ-87, CR-12) | ✓ | ✓ | — | — |
 | Customer due screen (orders, due) | ✓ | ✓ | — | own |
 | Reports, due list | ✓ | due list only | — | own due |
 | Audit log | ✓ | — | — | — |

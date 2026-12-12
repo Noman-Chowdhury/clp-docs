@@ -48,7 +48,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 
 ### Order
 `token (int, unique per shop), customer_id, address_id, pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`
-- One count with washing and iron-only lines is saved as two orders (two tokens), both with the same `pickup_request_id` when counted at home (OQ-89, CR-12).
+- One count with washing and iron-only lines is saved as two orders (two tokens, OQ-89, CR-12); a home count links the pickup to the washing order.
 
 ### OrderLine
 `order_id, item_id, service_id, unit, qty_home (int|decimal for sqft), qty_shop?, unit_price_tk (copied at save), line_total_tk`

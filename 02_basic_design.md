@@ -69,6 +69,7 @@ The customer app is at `/c` on the shop's web address (OQ-78).
 
 ### SCR-20 Home [CustHome]
 - "Pickup chai" main action, active orders with progress, past orders, price list, WhatsApp shop.
+- The open pickup card shows the date, slot, address, the delivery man coming, the estimate, and "Delivery around {date}" (OQ-93).
 - Reqs: REQ-PK-01, REQ-CU-03.
 
 ### SCR-21 Ask for pickup [CustPickup]

@@ -74,7 +74,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `user_id (delivery man or counter), date, since? (previous hand-in time), expected_tk, handed_tk, difference_tk, note?, received_by (owner)` — several a day (OQ-54, OQ-58).
 
 ### PushSubscription (CR-09)
-`user_id, endpoint (unique), p256dh, auth, user_agent?` — one per device that turned notifications on (REQ-NT-01, OQ-70). Removed when the push service says it is gone.
+`user_id?, customer_id?, audience (staff | customer), endpoint (unique per shop and audience), p256dh, auth, user_agent?` — one per device that turned notifications on (REQ-NT-01, OQ-70): a staff member's, or a customer's in the customer app (OQ-96). A phone used for both has one row for each; each goes to whoever of that kind saved it last. Removed when the push service says it is gone, or on logout.
 
 ### OrderEvent (history)
 `order_id, from_status, to_status, by_user?, by_customer?, at, data (json)` — append-only.

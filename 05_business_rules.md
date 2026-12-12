@@ -19,7 +19,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | BR-13 | **bKash later** creates a `Payment` with status `pending`; the order is not paid until the owner confirms it. |
 | BR-14 | **Due** keeps `due_tk` on the order and the customer's total due. |
 | BR-15 | **Day-end expected cash** for a delivery man = sum of cash payments he collected that day. Difference = handed − expected; any non-zero difference needs a note. |
-| BR-16 | Default due date = order date + `turnaround_days`; urgent = next day. |
+| BR-16 | Default due date = order date + `turnaround_days` (+ `iron_turnaround_days` for an iron-only order, OQ-88, OQ-90, CR-12); urgent = next day. |
 | BR-17 | A delivery man sees only tasks assigned to him and only today's and overdue ones. |
 | BR-18 | A customer sees only their own orders and pickup requests. |
 | BR-19 | Every row read or written is scoped to the current `shop_id`; there is no API that lists across shops. |

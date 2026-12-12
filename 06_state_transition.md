@@ -25,7 +25,7 @@ Roles: O owner · C counter · D delivery man (assigned) · U customer · S syst
 | `picked_up` | `received` | C, O | Shop count = home count on every line |
 | `picked_up` | `count_mismatch` | S | Any line differs (BR-09) |
 | `count_mismatch` | `received` | O | Owner accepts shop count (lines updated, audit) |
-| `received` | `washing` | C, O | — |
+| `received` | `washing` | C, O | Not for an iron-only order (OQ-88) |
 | `received` | `ironing` | C, O | Iron-only orders skip washing |
 | `washing` | `ironing` | C, O | — |
 | `ironing` | `ready` | C, O | Notify customer (NT-02) |

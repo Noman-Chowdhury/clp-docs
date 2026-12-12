@@ -13,6 +13,7 @@ Canvas artboard names are given in brackets.
 - Task cards (pickup = blue, delivery = green): address, slot or token, amount due, call button, main action.
 - Done tasks greyed with result ("Delivered · Guard Karim · Cash 820").
 - An open pickup card shows "Delivery around {date}" (or "No delivery date yet") with "Change date": a date from the later of the pickup date and today, up to 60 days ahead; the customer gets a push (OQ-95, OQ-96). The staff Pickups card has the same control.
+- A "My pickups" card opens his own Pickups screen: his open pickups on any day, with "Change date" only (OQ-97).
 - Bottom nav: Today, New order, My cash, Profile.
 - Reqs: REQ-PK-05, REQ-NT-01.
 

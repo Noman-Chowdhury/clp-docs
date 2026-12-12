@@ -14,6 +14,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | Staff: add / role / disable | ✓ | — | — | — |
 | Customer: create / view / search | ✓ | ✓ | own tasks' customers | own |
 | Customer: edit | ✓ | ✓ | — | own (name, addresses) |
+| Pickups list: view (OQ-64, OQ-97) | ✓ | ✓ | own pickup tasks | — |
 | Pickup request: create | ✓ | ✓ | — | own |
 | Pickup request: assign / reassign | ✓ | ✓ | — | — |
 | Pickup request: cancel | ✓ | ✓ | — | own, before converted (no reason, OQ-80) |

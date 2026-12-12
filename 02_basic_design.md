@@ -12,6 +12,7 @@ Canvas artboard names are given in brackets.
 - Counters: pickups, deliveries, cash in hand. On the owner's and counter's Today they count all delivery men together (OQ-92).
 - Task cards (pickup = blue, delivery = green): address, slot or token, amount due, call button, main action.
 - Done tasks greyed with result ("Delivered · Guard Karim · Cash 820").
+- An open pickup card shows "Delivery around {date}" (or "No delivery date yet") with "Change date": a date from the later of the pickup date and today, up to 60 days ahead; the customer gets a push (OQ-95, OQ-96). The staff Pickups card has the same control.
 - Bottom nav: Today, New order, My cash, Profile.
 - Reqs: REQ-PK-05, REQ-NT-01.
 
@@ -70,6 +71,7 @@ The customer app is at `/c` on the shop's web address (OQ-78).
 ### SCR-20 Home [CustHome]
 - "Pickup chai" main action, active orders with progress, past orders, price list, WhatsApp shop.
 - The open pickup card shows the date, slot, address, the delivery man coming, the estimate, and "Delivery around {date}" (OQ-93).
+- A "Turn on notifications" card ("Turn on" / "Not now"; "Not now" is remembered on this phone) until the phone has notifications on; hidden when the phone cannot do push or the shop has no push keys (OQ-96).
 - Reqs: REQ-PK-01, REQ-CU-03.
 
 ### SCR-21 Ask for pickup [CustPickup]

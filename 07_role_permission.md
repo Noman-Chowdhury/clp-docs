@@ -18,7 +18,8 @@ Status: Draft v0.1 · 10 Dec 2026
 | Pickup request: assign / reassign | ✓ | ✓ | — | — |
 | Pickup request: cancel | ✓ | ✓ | — | own, before converted (no reason, OQ-80) |
 | Pickup task: mark failed (OQ-67) | — | — | own | — |
-| Turn on push notifications (OQ-70) | ✓ | ✓ | ✓ | — |
+| Pickup request: change estimated delivery date (OQ-95) | ✓ | ✓ | own pickup tasks, before counted | — |
+| Turn on push notifications (OQ-70, OQ-96) | ✓ | ✓ | ✓ | own device |
 | Order: create (count) | ✓ | ✓ | own pickup tasks | — |
 | Order: view | ✓ | ✓ | own tasks | own |
 | Order: find by token, view history (OQ-76) | ✓ | ✓ | — | — |

@@ -18,6 +18,7 @@ Canvas artboard names are given in brackets.
 - Reqs: REQ-PK-05, REQ-NT-01.
 
 ### SCR-02 Count clothes / new order [OrderNew]
+- New order starts by picking the customer, then "Clothes here at the shop" (this screen) or "Send for pickup" (new pickup form, OQ-100).
 - Header: title, token (assigned on save, shown as next number).
 - Customer card: name · phone (if known), "Old/New", address, source + customer's estimate.
 - Category tabs → service chips → item rows with − / + steppers; unit shown for kuchi / sq ft.
@@ -72,11 +73,12 @@ The customer app is at `/c` on the shop's web address (OQ-78).
 ### SCR-20 Home [CustHome]
 - "Pickup chai" main action, active orders with progress, past orders, price list, WhatsApp shop.
 - The open pickup card shows the date, slot, address, the delivery man coming, the estimate, and "Delivery around {date}" (OQ-93).
+- Status words: a pickup with a delivery man and an order out for delivery both show "In progress" ("চলমান", OQ-99).
 - A "Turn on notifications" card ("Turn on" / "Not now"; "Not now" is remembered on this phone) until the phone has notifications on; hidden when the phone cannot do push or the shop has no push keys (OQ-96).
 - Reqs: REQ-PK-01, REQ-CU-03.
 
 ### SCR-21 Ask for pickup [CustPickup]
-- Address (saved, changeable), time slot, optional item estimate with steppers and estimated total ("final after counting"), note.
+- Address (saved, changeable), day, optional item estimate with steppers and estimated total ("final after counting"), note. No time slot for now (OQ-98).
 - Reqs: REQ-PK-01, REQ-PK-02. Details: OQ-80.
 
 ### SCR-22 Track order [CustTrack]

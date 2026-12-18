@@ -30,7 +30,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `name_en, name_bn?, sort, is_active`
 
 ### Service
-`name_en, name_bn?, sort, is_active, skips_washing (bool, default false; ironing-only services, OQ-88, CR-12)`
+`name_en, name_bn?, sort, is_active, skips_washing (bool, default false; ironing-only services, OQ-88, CR-12), express_extra_tk? (extra taka a piece for Express; empty = no express, OQ-101, CR-13)`
 
 ### Item
 `category_id, name_en, name_bn?, unit ('piece'|'kuchi'|'sqft'|'set'), sort, is_active`
@@ -47,7 +47,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, item_name_en, item_name_bn, service_name_en, service_name_bn, qty, price_tk}] — names and price copied when asked, so later price or name changes do not alter it; never the bill, BR-08, OQ-80), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted; the washing order when the count split, OQ-89), delivery_date? (staff estimate, OQ-91, CR-12)`
 
 ### Order
-`token (int, unique per shop), customer_id, address_id, pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`
+`token (int, unique per shop), customer_id, address_id, delivery_address_id (first = address_id; changeable until delivered, OQ-104, CR-13), pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`
 - One count with washing and iron-only lines is saved as two orders (two tokens, OQ-89, CR-12); a home count links the pickup to the washing order.
 
 ### OrderLine

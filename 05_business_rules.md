@@ -8,7 +8,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | BR-02 | **Line price** = `ItemPrice(item, service).price_tk`, copied into the line at save. Line total = qty × unit price, rounded to whole taka. |
 | BR-03 | An item × service with no `ItemPrice` row cannot be ordered (on the price list shown as "**" or "–"). |
 | BR-04 | Units: piece and set are whole numbers; kuchi whole numbers; sq ft may have one decimal. |
-| BR-05 | **Urgent** adds `subtotal × urgent_percent / 100`, rounded up to whole taka. |
+| BR-05 | **Urgent** adds `subtotal × urgent_percent / 100`, rounded up to whole taka. **Changed (CR-13):** urgent is replaced by Express, `express_extra_tk` of the line's service × billed pieces (OQ-101, OQ-105); orders saved before keep their urgent amount. |
 | BR-06 | **Delivery charge** from settings (Laundry Room: 0). |
 | BR-07 | `total = subtotal + urgent + delivery_charge − discount`; `due = total − sum(received payments)`. |
 | BR-08 | A customer's **estimate** (pickup request) never becomes the bill. The bill is made from the count. |

@@ -52,7 +52,7 @@ Areas: AU auth/roles · ST settings · CU customer · PK pickup · OR order · C
 | REQ-OR-01 | As a delivery man at the home (or counter at the shop), I count clothes into an order. | Choose category → service → item → qty. Total computed. Token assigned on save. | M |
 | REQ-OR-02 | Order shows whose it is. | Customer name/phone if known, address, source (app / call / walk-in), customer's estimate. | M |
 | REQ-OR-03 | Record damage or notes per order. | Free text; optional photo. | M |
-| REQ-OR-04 | Set delivery date and urgent flag. | Default = today + turnaround days. Urgent adds surcharge (BR-05). | M |
+| REQ-OR-04 | Set delivery date and urgent flag. | Default = today + turnaround days. Urgent adds surcharge (BR-05). **Changed (CR-13):** urgent → Express, per piece (OQ-101, OQ-105). | M |
 | REQ-OR-05 | Send the slip to the customer on WhatsApp in one tap, or print it. | Opens WhatsApp with slip text prefilled; print via browser (58/80 mm). | M |
 | REQ-OR-06 | Edit an order before processing starts. | After "in process", only owner may edit; every edit logged. | M |
 | REQ-OR-07 | Cancel an order with reason. | Only before processing; owner only after pickup. | M |
@@ -103,7 +103,7 @@ Areas: AU auth/roles · ST settings · CU customer · PK pickup · OR order · C
 | ID | Story | Acceptance | P |
 |---|---|---|---|
 | REQ-NT-01 | Delivery man gets a push notification for a new or changed task. | Web Push on the PWA. | M |
-| REQ-NT-02 | One-tap WhatsApp message to customer: slip, ready, delivered (with who received). | Opens WhatsApp (wa.me) with text prefilled. No API in Phase 1. | M |
+| REQ-NT-02 | One-tap WhatsApp message to customer: slip, ready, delivered (with who received). | Opens WhatsApp (wa.me) with text prefilled. No API in Phase 1. **Changed (CR-13):** "delivered" only when someone other than the customer took the clothes; the owner gets a push for every delivery (OQ-103). | M |
 | REQ-NT-03 | Automatic WhatsApp messages and bot pickup. | Phase 2. | L |
 
 ## RP — Reports

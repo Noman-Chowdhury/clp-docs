@@ -10,6 +10,8 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, iron_turnaround_days (default 1, OQ-90, CR-12), settings (json)`
 - `settings.default_area`: pre-filled area for new addresses (OQ-28; Laundry Room: 'Bashundhara R/A').
 - `settings.slip_width_mm`: 58 or 80, default 58; printed slip width (OQ-05).
+- `settings.banner_paths`: up to 5 landing page banner images on the public disk, in order (OQ-106, CR-14).
+- `settings.map_url`: a map link (https) shown on the landing page; empty = no map (OQ-106, CR-14).
 - `host`: the shop's web address for the customer app (subdomain or own domain, unique, OQ-78, CR-11).
 
 ### User (staff)

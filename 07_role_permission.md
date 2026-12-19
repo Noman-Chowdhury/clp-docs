@@ -10,6 +10,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | View dashboard / day-end | ✓ | — | — | — |
 | Settings: shop, charges, slots, token | ✓ | — | — | — |
 | Price list: view | ✓ | ✓ | ✓ | ✓ |
+| Landing page and price list: view (SCR-30; anyone, no login, OQ-106) | ✓ | ✓ | ✓ | ✓ |
 | Price list: edit | ✓ | — | — | — |
 | Staff: add / role / disable | ✓ | — | — | — |
 | Customer: create / view / search | ✓ | ✓ | own tasks' customers | own |

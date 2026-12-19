@@ -64,7 +64,7 @@ Canvas artboard names are given in brackets.
 
 ## Customer app
 
-The customer app is at `/c` on the shop's web address (OQ-78).
+The customer app is at `/c` on the shop's web address (OQ-78). The staff app is at `/staff` (OQ-106).
 
 ### SCR-19 Login (customer)
 - Phone number → "Send code" → 6-digit code from WhatsApp → Home. Resend after a minute (OQ-77).
@@ -91,6 +91,15 @@ The customer app is at `/c` on the shop's web address (OQ-78).
 ### SCR-23 Profile (customer)
 - Name, addresses (add, change, default), language, logout (OQ-82).
 - Reqs: REQ-CU-04.
+
+## Landing page
+
+### SCR-30 Landing page (public)
+- At `/` on the shop's web address, no login (OQ-106). The staff app is at `/staff`; the customer app at `/c`.
+- Banner images (slider; plain header when none) with shop name, area and "Request pickup" → customer pickup form.
+- How it works (3 steps); pickup times and delivery days; full price list by category; contact: call, WhatsApp, address, map link; small "Staff login" link at the bottom.
+- Language switch bn/EN. Loading skeleton; "Shop not found" for an unknown address.
+- Reqs: REQ-CU-03. Details: OQ-106.
 
 ## Shared UI rules
 - Touch targets ≥ 44 px; primary action bottom, thumb reach.

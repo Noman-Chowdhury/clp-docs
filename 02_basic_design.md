@@ -96,8 +96,13 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 
 ### SCR-30 Landing page (public)
 - At `/` on the shop's web address, no login (OQ-106). The staff app is at `/staff`; the customer app at `/c`.
-- Banner images (slider; plain header when none) with shop name, area and "Request pickup" → customer pickup form.
-- How it works (3 steps); pickup times and delivery days; full price list by category; contact: call, WhatsApp, address, map link; small "Staff login" link at the bottom.
+- Looks like a full website, not an app screen (Noman, 19 Dec 2026). Desktop and phone layouts.
+- Top bar: shop name and area, links to the sections (desktop), language switch.
+- Hero: a headline about the service, a short line, "Request pickup" (→ customer pickup form) and "See prices"; "Free pickup and delivery" when the delivery charge is 0; washing and iron days. Background: the banner images (slider) when the owner set any, else a drawn picture of clothes.
+- How it works (3 steps); pickup times.
+- Price list: one category at a time (buttons), as a table of item × service (only the services the category has a price for; "–" where none); a search box finds an item in every category.
+- Contact band: address, call, WhatsApp, map link; footer with © and a small "Staff login" link.
+- On a phone, "Request pickup" stays at the bottom once the hero's button has scrolled away.
 - Language switch bn/EN. Loading skeleton; "Shop not found" for an unknown address.
 - Reqs: REQ-CU-03. Details: OQ-106.
 

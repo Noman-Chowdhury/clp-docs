@@ -21,6 +21,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | Pickups list: view (OQ-64, OQ-97) | ✓ | ✓ | own pickup tasks | — |
 | Pickup request: create | ✓ | ✓ | assigned to himself only (OQ-115) | own |
 | Pickup request: assign / reassign | ✓ | ✓ | — | — |
+| Open work: see, take, give up (OQ-117) | — | — | ✓ (give up: own) | — |
 | Pickup request: cancel | ✓ | ✓ | — | own, before converted (no reason, OQ-80) |
 | Pickup task: mark failed (OQ-67) | — | — | own | — |
 | Pickup request: change estimated delivery date (OQ-95) | ✓ | ✓ | own pickup tasks, before counted | — |

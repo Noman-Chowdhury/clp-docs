@@ -4,7 +4,7 @@ Status: Draft v0.1 · 10 Dec 2026
 
 | ID | Rule |
 |---|---|
-| BR-01 | **Token** is assigned when an order is first saved: `shop.next_token`, then incremented in the same DB transaction (row lock). Tokens are never reused, even if the order is cancelled. |
+| BR-01 | **Token** is assigned when an order is first saved, in one of two series (OQ-113): washing orders `W00001`… from `shop.next_token`, iron-only orders `I00001`… from `shop.next_iron_token`. The number is incremented in the same DB transaction (row lock). Tokens are never reused, even if the order is cancelled. |
 | BR-02 | **Line price** = `ItemPrice(item, service).price_tk`, copied into the line at save. Line total = qty × unit price, rounded to whole taka. |
 | BR-03 | An item × service with no `ItemPrice` row cannot be ordered (on the price list shown as "**" or "–"). |
 | BR-04 | Units: piece and set are whole numbers; kuchi whole numbers; sq ft may have one decimal. |

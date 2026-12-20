@@ -7,7 +7,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 ## Entities
 
 ### Shop (tenant)
-`name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent, turnaround_days, iron_turnaround_days (default 1, OQ-90, CR-12), settings (json)`
+`name, phone, address_text, logo_path, slip_footer, timezone ('Asia/Dhaka'), locale_default ('bn'|'en'), next_token (int), delivery_charge_tk, urgent_percent (old orders only, CR-13), turnaround_days, iron_turnaround_days (default 1, OQ-90, CR-12), express_cutoff (time, default 10:00, OQ-105), express_ready_by (time, default 12:00, OQ-105), settings (json)`
 - `settings.default_area`: pre-filled area for new addresses (OQ-28; Laundry Room: 'Bashundhara R/A').
 - `settings.slip_width_mm`: 58 or 80, default 58; printed slip width (OQ-05).
 - `settings.banner_paths`: up to 5 landing page banner images on the public disk, in order (OQ-106, CR-14).
@@ -46,14 +46,14 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 `label_en, label_bn, start_time, end_time, sort, is_active`
 
 ### PickupRequest
-`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, item_name_en, item_name_bn, service_name_en, service_name_bn, qty, price_tk}] — names and price copied when asked, so later price or name changes do not alter it; never the bill, BR-08, OQ-80), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted; the washing order when the count split, OQ-89), delivery_date? (staff estimate, OQ-91, CR-12)`
+`customer_id, address_id, slot_id?, requested_date, note?, estimate (json: [{item_id, service_id, item_name_en, item_name_bn, service_name_en, service_name_bn, qty, price_tk}] — names and price copied when asked, so later price or name changes do not alter it; never the bill, BR-08, OQ-80), source ('app'|'phone'|'whatsapp'|'walkin'), status (see 06), order_id? (set when counted; the washing order when the count split, OQ-89), delivery_date? (estimate, OQ-91, CR-12; the customer picks it in the app, a date before the normal date is express, OQ-105)`
 
 ### Order
-`token (int, unique per shop), customer_id, address_id, delivery_address_id (first = address_id; changeable until delivered, OQ-104, CR-13), pickup_request_id?, status (see 06), is_urgent, due_date, note?, damage_note?, subtotal_tk, urgent_tk, delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`
+`token (int, unique per shop), customer_id, address_id, delivery_address_id (first = address_id; changeable until delivered, OQ-104, CR-13), pickup_request_id?, status (see 06), is_urgent (old orders, CR-13), is_express (OQ-101, OQ-105), due_date, normal_due_date? (BR-16 date for this order; a due date before it is express, OQ-105), note?, damage_note?, subtotal_tk, urgent_tk (old orders), express_tk (BR-05, CR-13), delivery_charge_tk, discount_tk, total_tk, paid_tk, due_tk (= total − paid), payment_status ('unpaid'|'partial'|'paid'), counted_by (user), counted_at, counted_where ('home'|'shop')`
 - One count with washing and iron-only lines is saved as two orders (two tokens, OQ-89, CR-12); a home count links the pickup to the washing order.
 
 ### OrderLine
-`order_id, item_id, service_id, unit, qty_home (int|decimal for sqft), qty_shop?, unit_price_tk (copied at save), line_total_tk`
+`order_id, item_id, service_id, unit, qty_home (int|decimal for sqft), qty_shop?, unit_price_tk (copied at save), line_total_tk, express_extra_tk? (the service's express amount, copied at save, OQ-105)`
 - Price is **copied** into the line; later price changes never change old orders.
 - Billed count = `qty_shop` when set (shop check or the owner's final count, OQ-68, OQ-69), else `qty_home` (CR-09).
 

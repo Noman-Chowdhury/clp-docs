@@ -23,7 +23,7 @@ Canvas artboard names are given in brackets.
 - Customer card: name · phone (if known), "Old/New", address, source + customer's estimate.
 - Category tabs → service chips → item rows with − / + steppers; unit shown for kuchi / sq ft.
 - Damage / note field (photo optional).
-- Footer: item count, delivery date and urgent (pre-filled, changeable; two rows, Washing and Iron, when the count will make two orders, OQ-89, OQ-90), total, Save.
+- Footer: item count, delivery date (pre-filled, changeable on a calendar; a date before the normal date shows "Express · +{x} tk", OQ-105, in place of urgent; two rows, Washing and Iron, when the count will make two orders, OQ-89, OQ-90), total, Save.
 - Home count (delivery man): "Deliver to" row, first the pickup address; "Change" picks another of the customer's addresses or adds a new one (OQ-104). Both orders of a split count get it.
 - Reqs: REQ-OR-01..04, REQ-PK-02.
 
@@ -62,7 +62,7 @@ Canvas artboard names are given in brackets.
 - SCR-09 Customers list + detail (orders, due).
 - SCR-10 Staff (add, role, disable).
 - SCR-11 Price list (category × item × service × unit) — built with Filament.
-- SCR-12 Settings (shop profile, delivery charge, urgent %, slots, token start).
+- SCR-12 Settings (shop profile, delivery charge, turnaround days, Express cut-off and ready-by times (OQ-105), slots, token start). Each service has its Express amount a piece (OQ-101).
 
 ## Customer app
 
@@ -80,7 +80,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - Reqs: REQ-PK-01, REQ-CU-03.
 
 ### SCR-21 Ask for pickup [CustPickup]
-- Address (saved, changeable), day, optional item estimate with steppers and estimated total ("final after counting"), note. No time slot for now (OQ-98).
+- Address (saved, changeable), day, delivery date on a calendar (normal date pre-filled; an earlier date shows "Express" with each service's extra a piece, and the estimated extra when there is an estimate, OQ-105), optional item estimate with steppers and estimated total ("final after counting"), note. No time slot for now (OQ-98).
 - Reqs: REQ-PK-01, REQ-PK-02. Details: OQ-80.
 
 ### SCR-22 Track order [CustTrack]

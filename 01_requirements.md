@@ -22,7 +22,7 @@ Areas: AU auth/roles · ST settings · CU customer · PK pickup · OR order · C
 | REQ-ST-01 | Manage categories (Household, Men, Women…). | Add, rename, reorder, hide. | M |
 | REQ-ST-02 | Manage services (Laundry Wash, Dry Clean, Steam Iron, Iron & Hanger…). | Add, rename, reorder, hide. | M |
 | REQ-ST-03 | Manage items and their price per service. | Item × service price; empty = service not offered for that item. Unit: piece, kuchi, sq ft, set. | M |
-| REQ-ST-04 | Set delivery charge, urgent surcharge %, default turnaround days. | Defaults: delivery free, urgent 50%, 2 days. | M |
+| REQ-ST-04 | Set delivery charge, urgent surcharge %, default turnaround days. | Defaults: delivery free, urgent 50%, 2 days. **Changed (CR-13):** urgent % → Express amount per service, Express cut-off and ready-by times (OQ-101, OQ-105). | M |
 | REQ-ST-05 | Set shop profile: name, address, phone, logo, slip footer text. | Shown on slip and customer app. | M |
 | REQ-ST-06 | Set token start number. | Next token continues from it; never reused. | M |
 

@@ -11,8 +11,9 @@ Roles: O owner · C counter · D delivery man (assigned) · U customer · S syst
 | From | To | Who | Condition |
 |---|---|---|---|
 | — | `requested` | U, O, C, D (his own, OQ-115) | Address required |
-| `requested` | `assigned` | O, C, D (to himself, when he records it, OQ-115) | Delivery man chosen (creates pickup Task) |
+| `requested` | `assigned` | O, C, D (only to himself, OQ-115, OQ-117) | Delivery man chosen (creates pickup Task) |
 | `assigned` | `assigned` | O, C | Reassign |
+| `assigned` | `requested` | D (assignee) | He gives it up (OQ-117) |
 | `assigned` | `converted` | D, O, C | Clothes counted → Order created |
 | `requested`, `assigned` | `cancelled` | U (own, before converted), O, C | Reason required for O/C |
 
@@ -30,9 +31,9 @@ Roles: O owner · C counter · D delivery man (assigned) · U customer · S syst
 | `washing` | `ironing` | C, O | — |
 | `ironing` | `ready` | C, O | Notify customer (NT-02) |
 | `washing` | `ready` | C, O | Service needs no ironing |
-| `ready` | `out_for_delivery` | O, C | Delivery Task assigned |
+| `ready` | `out_for_delivery` | O, C, D (takes it himself, OQ-117) | Delivery Task assigned |
 | `out_for_delivery` | `delivered` | D | Handover + payment choice (BR-11) |
-| `out_for_delivery` | `ready` | D, O | Failed delivery, reason required |
+| `out_for_delivery` | `ready` | D, O | Failed delivery, reason required; or D gives it up (OQ-117) |
 | `ready` | `delivered` | C, O | Collected at shop (Handover type customer) |
 | `picked_up`, `received` | `cancelled` | O | Reason required; money refunded or released (OQ-74, OQ-75) |
 
@@ -61,12 +62,13 @@ A `pending` bKash payment does not count as received until confirmed.
 
 | From | To | Who | Condition |
 |---|---|---|---|
-| — | `assigned` | O, C, D (his own pickup, OQ-115) | — |
+| — | `assigned` | O, C, D (to himself, OQ-115, OQ-117) | — |
 | `assigned` | `assigned` | O, C | Reassign (old assignee notified) |
 | `assigned` | `done` | D (assignee) | Pickup: order saved. Delivery: order delivered |
 | `assigned` | `failed` | D (assignee) | Reason required |
-| `failed` | `assigned` | O, C | Reschedule |
-| `assigned`, `failed` | `cancelled` | O, C, U (with the pickup) | Pickup task, when its pickup is cancelled (CR-10); a customer only with their own pickup (OQ-80) |
+| `failed` | `assigned` | O, C, D (takes a failed delivery, OQ-117) | Reschedule |
+| `cancelled` | `assigned` | O, C, D (to himself) | Work that was given up is taken again (OQ-117) |
+| `assigned`, `failed` | `cancelled` | O, C, U (with the pickup), D (gives up his own, OQ-117) | Pickup task, when its pickup is cancelled (CR-10); a customer only with their own pickup (OQ-80) |
 
 ## Open
 - Partial delivery (some lines ready, some not) — OQ-01.

@@ -35,3 +35,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-17 | 20 Dec 2026 | Two token series: `W00001` washing, `I00001` iron only (`Order.token_series`, `Shop.next_iron_token`; OQ-113) | Noman (shop) | 03 (Order, Shop), 05 (BR-01), open-questions (OQ-113) | In docs |
 | CR-18 | 20 Dec 2026 | Owner admin dashboard and drag-and-drop order board (OQ-114) | Noman (shop) | 02 (owner admin), open-questions (OQ-114) | In docs |
 | CR-19 | 20 Dec 2026 | Delivery man adds orders (own pickup) and sees "My cash" (OQ-115, OQ-116) | Noman (shop) | 02 (bottom nav), 07, open-questions | In docs |
+| CR-20 | 20 Dec 2026 | Delivery men take open pickups and deliveries themselves (OQ-117) | Noman (shop) | 06, 07, open-questions | In docs |

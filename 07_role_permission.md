@@ -16,10 +16,10 @@ Status: Draft v0.1 · 10 Dec 2026
 | Staff: add / role / disable / reset password (admin, OQ-109) | ✓ | — | — | — |
 | Customer: reset PIN (admin, OQ-107) | ✓ | — | — | — |
 | Offers: add / change / hide (admin, OQ-110) | ✓ | — | — | — |
-| Customer: create / view / search | ✓ | ✓ | own tasks' customers | own |
+| Customer: create / view / search, add address | ✓ | ✓ | ✓ (OQ-115) | own |
 | Customer: edit | ✓ | ✓ | — | own (name, addresses) |
 | Pickups list: view (OQ-64, OQ-97) | ✓ | ✓ | own pickup tasks | — |
-| Pickup request: create | ✓ | ✓ | — | own |
+| Pickup request: create | ✓ | ✓ | assigned to himself only (OQ-115) | own |
 | Pickup request: assign / reassign | ✓ | ✓ | — | — |
 | Pickup request: cancel | ✓ | ✓ | — | own, before converted (no reason, OQ-80) |
 | Pickup task: mark failed (OQ-67) | — | — | own | — |

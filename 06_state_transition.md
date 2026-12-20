@@ -10,8 +10,8 @@ Roles: O owner · C counter · D delivery man (assigned) · U customer · S syst
 
 | From | To | Who | Condition |
 |---|---|---|---|
-| — | `requested` | U, O, C | Address required |
-| `requested` | `assigned` | O, C | Delivery man chosen (creates pickup Task) |
+| — | `requested` | U, O, C, D (his own, OQ-115) | Address required |
+| `requested` | `assigned` | O, C, D (to himself, when he records it, OQ-115) | Delivery man chosen (creates pickup Task) |
 | `assigned` | `assigned` | O, C | Reassign |
 | `assigned` | `converted` | D, O, C | Clothes counted → Order created |
 | `requested`, `assigned` | `cancelled` | U (own, before converted), O, C | Reason required for O/C |
@@ -61,7 +61,7 @@ A `pending` bKash payment does not count as received until confirmed.
 
 | From | To | Who | Condition |
 |---|---|---|---|
-| — | `assigned` | O, C | — |
+| — | `assigned` | O, C, D (his own pickup, OQ-115) | — |
 | `assigned` | `assigned` | O, C | Reassign (old assignee notified) |
 | `assigned` | `done` | D (assignee) | Pickup: order saved. Delivery: order delivered |
 | `assigned` | `failed` | D (assignee) | Reason required |

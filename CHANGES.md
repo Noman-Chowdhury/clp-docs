@@ -34,3 +34,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-16 | 20 Dec 2026 | Product name shown as "Laundry Room" (not "CLP"), built-in default logo replaced by the owner's upload (OQ-111); price list updated from the client's PDF of 18 Dec (OQ-112) | Noman (shop) | 02 (all headers, admin), open-questions (OQ-111, OQ-112), 09 | In docs |
 | CR-17 | 20 Dec 2026 | Two token series: `W00001` washing, `I00001` iron only (`Order.token_series`, `Shop.next_iron_token`; OQ-113) | Noman (shop) | 03 (Order, Shop), 05 (BR-01), open-questions (OQ-113) | In docs |
 | CR-18 | 20 Dec 2026 | Owner admin dashboard and drag-and-drop order board (OQ-114) | Noman (shop) | 02 (owner admin), open-questions (OQ-114) | In docs |
+| CR-19 | 20 Dec 2026 | Delivery man adds orders (own pickup) and sees "My cash" (OQ-115, OQ-116) | Noman (shop) | 02 (bottom nav), 07, open-questions | In docs |

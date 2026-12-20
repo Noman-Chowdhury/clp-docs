@@ -6,13 +6,16 @@ Status: Draft v0.1 · 10 Dec 2026
 
 | Action | Owner | Counter | Delivery man | Customer |
 |---|---|---|---|---|
-| Log in | ✓ | ✓ | ✓ | ✓ (WhatsApp code, OQ-77; on their shop's address, OQ-78) |
+| Log in | ✓ | ✓ | ✓ | ✓ (phone + PIN, OQ-107, or WhatsApp code, OQ-77; on their shop's address, OQ-78) |
+| Own profile: password, language (OQ-108) | ✓ | ✓ | ✓ | — |
 | View dashboard / day-end | ✓ | — | — | — |
 | Settings: shop, charges, slots, token | ✓ | — | — | — |
 | Price list: view | ✓ | ✓ | ✓ | ✓ |
 | Landing page and price list: view (SCR-30; anyone, no login, OQ-106) | ✓ | ✓ | ✓ | ✓ |
 | Price list: edit | ✓ | — | — | — |
-| Staff: add / role / disable | ✓ | — | — | — |
+| Staff: add / role / disable / reset password (admin, OQ-109) | ✓ | — | — | — |
+| Customer: reset PIN (admin, OQ-107) | ✓ | — | — | — |
+| Offers: add / change / hide (admin, OQ-110) | ✓ | — | — | — |
 | Customer: create / view / search | ✓ | ✓ | own tasks' customers | own |
 | Customer: edit | ✓ | ✓ | — | own (name, addresses) |
 | Pickups list: view (OQ-64, OQ-97) | ✓ | ✓ | own pickup tasks | — |

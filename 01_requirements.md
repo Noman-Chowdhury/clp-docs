@@ -12,7 +12,7 @@ Areas: AU auth/roles · ST settings · CU customer · PK pickup · OR order · C
 |---|---|---|---|
 | REQ-AU-01 | As staff, I log in with phone + password. | Wrong password 5× in 15 min → locked 15 min. Session survives app restart. | M |
 | REQ-AU-02 | As owner, I add, disable and set the role of staff. | Roles: Owner, Counter, Delivery man. A disabled user is logged out at next request. | M |
-| REQ-AU-03 | As a customer, I log in with my phone number and a one-time code. | Code valid 5 min, 3 tries. New phone → new customer linked to the shop. | M |
+| REQ-AU-03 | As a customer, I log in with my phone number and a one-time code. | Code valid 5 min, 3 tries. New phone → new customer linked to the shop. On hold: phone + 4-digit PIN for now (OQ-107). | M |
 | REQ-AU-04 | Everyone sees only their shop's data and only what their role allows. | See `07_role_permission.md`. Cross-shop access returns 404. | M |
 
 ## ST — Settings (owner)

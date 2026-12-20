@@ -60,7 +60,9 @@ Canvas artboard names are given in brackets.
 ### SCR-08..12 Owner management (not on canvas yet)
 - SCR-08 Orders list + search + filters.
 - SCR-09 Customers list + detail (orders, due).
-- SCR-10 Staff (add, role, disable).
+- SCR-10 Staff (add, role, disable, reset password) — owner admin page (OQ-109).
+- SCR-13 Profile (staff): own name, phone, role; change password; language; logout (OQ-108).
+- SCR-14 Offers — owner admin page: picture, title, text, end date, show/hide, order (OQ-110). Customers (owner admin): find by phone, reset PIN (OQ-107).
 - SCR-11 Price list (category × item × service × unit) — built with Filament.
 - SCR-12 Settings (shop profile, delivery charge, turnaround days, Express cut-off and ready-by times (OQ-105), slots, token start). Each service has its Express amount a piece (OQ-101).
 
@@ -69,7 +71,8 @@ Canvas artboard names are given in brackets.
 The customer app is at `/c` on the shop's web address (OQ-78). The staff app is at `/staff` (OQ-106).
 
 ### SCR-19 Login (customer)
-- Phone number → "Send code" → 6-digit code from WhatsApp → Home. Resend after a minute (OQ-77).
+- Now (OQ-107): phone → "Next" → the 4-digit PIN, or on a phone with no PIN yet "Set a PIN" (typed twice) → Home. "Forgot PIN? Ask the shop" (the owner resets it). Locked for 15 minutes after 5 wrong PINs.
+- On hold (OQ-107, setting `CUSTOMER_LOGIN=otp`): phone number → "Send code" → 6-digit code from WhatsApp → Home. Resend after a minute (OQ-77).
 - Reqs: REQ-AU-03.
 
 ### SCR-20 Home [CustHome]
@@ -101,7 +104,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - At `/` on the shop's web address, no login (OQ-106). The staff app is at `/staff`; the customer app at `/c`.
 - Looks like a full website, not an app screen (Noman, 19 Dec 2026). Desktop and phone layouts.
 - Top bar: shop name and area, links to the sections (desktop), language switch.
-- Hero: a headline about the service, a short line, "Request pickup" (→ customer pickup form) and "See prices"; "Free pickup and delivery" when the delivery charge is 0; washing and iron days. Background: the banner images (slider) when the owner set any, else a drawn picture of clothes.
+- Hero: a headline about the service, a short line, "Request pickup" (→ customer pickup form) and "See prices"; "Free pickup and delivery" when the delivery charge is 0; washing and iron days. Background: the banner images (slider) when the owner set any, else a drawn picture of clothes. Running offers (OQ-110) make the hero a slider: the hero first, then one slide per offer (picture, title, text, "till" date).
 - How it works (3 steps); pickup times.
 - Price list: one category at a time (buttons), as a table of item × service (only the services the category has a price for; "–" where none); a search box finds an item in every category.
 - Contact band: address, call, WhatsApp, map link; footer with © and a small "Staff login" link.

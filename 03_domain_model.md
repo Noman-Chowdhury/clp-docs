@@ -19,8 +19,12 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 - Staff log in with phone + password and no shop choice, so the phone identifies the shop. Phone stored normalized as `01XXXXXXXXX` (OQ-16).
 
 ### Customer
-`shop_id, name?, phone? (unique per shop when present), note?, created_via ('app'|'staff')`
-- Has many `CustomerAddress`, `Order`. Login (OTP) only when phone present: a code over WhatsApp, then a session on the shop's address (OQ-77, OQ-78, CR-11).
+`shop_id, name?, phone? (unique per shop when present), note?, created_via ('app'|'staff'), pin_hash?`
+- Has many `CustomerAddress`, `Order`. Login only when phone present: phone + 4-digit PIN (`pin_hash`, null until set; OQ-107), or a code over WhatsApp when that login is on; then a session on the shop's address (OQ-77, OQ-78, CR-11).
+
+### Offer
+`shop_id, title_en, title_bn?, body_en?, body_bn?, image_path, ends_on? (date), is_active, sort`
+- Shown on the landing page hero while active and not past `ends_on` (shop calendar), up to 5 by `sort` (OQ-110).
 
 ### CustomerOtp
 `phone, code_hash, expires_at, attempts, used_at?` — one login code (OQ-77). A new code for the phone ends the old one. Not tied to a customer: the customer is found or made when the code is right (OQ-79).

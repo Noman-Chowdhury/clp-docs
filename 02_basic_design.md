@@ -24,10 +24,12 @@ Canvas artboard names are given in brackets.
 - Category tabs → service chips → item rows with − / + steppers; unit shown for kuchi / sq ft.
 - Damage / note field (photo optional).
 - Footer: item count, delivery date and urgent (pre-filled, changeable; two rows, Washing and Iron, when the count will make two orders, OQ-89, OQ-90), total, Save.
+- Home count (delivery man): "Deliver to" row, first the pickup address; "Change" picks another of the customer's addresses or adds a new one (OQ-104). Both orders of a split count get it.
 - Reqs: REQ-OR-01..04, REQ-PK-02.
 
 ### SCR-03 Order saved [OrderDone]
 - Confirmation, line items, total, delivery date, payment "at delivery", note. A split count shows both orders (tokens), each with its slip (OQ-89).
+- "Deliver to" card: the delivery address with "Change" (owner, counter) until the order is delivered or cancelled: pick another of the customer's addresses or add one (OQ-104).
 - Actions: send slip on WhatsApp, print slip, next task.
 - Reqs: REQ-OR-05.
 
@@ -42,7 +44,7 @@ Canvas artboard names are given in brackets.
 - Reqs: REQ-PR-01, REQ-PR-02.
 
 ### SCR-06 Deliver — delivery man [Delivery]
-- Token, address, count, amount.
+- Token, delivery address (OQ-104), count, amount. The delivery task card shows the delivery address (a map link, when there is one, uses it too) with "Change" for the assigned delivery man. The ready cards on the work board show it too.
 - "Who received": Customer / Guard / Neighbour / Family + name.
 - Payment: Cash / bKash later / Due, with what happens next.
 - Preview of the WhatsApp message to the customer. Button: Delivered. Secondary: Failed (reason).
@@ -84,6 +86,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 ### SCR-22 Track order [CustTrack]
 - Timeline: requested → picked up (count, by whom) → checked at shop → in process → ready → delivered.
 - The "in process" step reads "Washing and ironing" ("ধোয়া আর আয়রন"); for an iron-only order (OQ-88: every line's service skips washing) it reads "Ironing" ("আয়রন").
+- "Deliver to" with "Change" until delivered or cancelled: another of my addresses or a new one (OQ-104).
 - Bill lines and total; payment info; WhatsApp shop.
 - Reqs: REQ-NT-02, REQ-PY-01.
 - Details: OQ-81.

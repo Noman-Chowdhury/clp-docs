@@ -28,6 +28,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | Order: edit lines before processing (OQ-71..73) | ✓ | ✓ | own, until shop check | — |
 | Order: edit lines after processing starts, incl. after delivery (OQ-72) | ✓ | — | — | — |
 | Order: cancel, refund money on it (OQ-74, OQ-75) | ✓ | — | — | — |
+| Order: change delivery address, until delivered or cancelled; a new address is saved to the customer (OQ-104) | ✓ | ✓ | at home count and the order he counted until the shop check; orders on his delivery task | own |
 | Count check at shop | ✓ | ✓ | — | — |
 | Resolve count mismatch | ✓ | — | — | — |
 | Move processing status | ✓ | ✓ | — | — |

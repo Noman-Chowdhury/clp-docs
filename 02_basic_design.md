@@ -9,6 +9,7 @@ Canvas artboard names are given in brackets.
 
 ### SCR-01 Today's tasks — delivery man [Main]
 - Header: date, delivery man name, online/offline dot.
+- Every role's Today also shows the "Install the app" card until the app is installed (OQ-119).
 - Counters: pickups, deliveries, cash in hand. On the owner's and counter's Today they count all delivery men together (OQ-92).
 - Task cards (pickup = blue, delivery = green): address, slot or token, amount due, call button, main action.
 - A filter All / Pickups / Deliveries (with the number of each) narrows his tasks and the Open work list (OQ-118).
@@ -82,6 +83,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - "Pickup chai" main action, active orders with progress, past orders, price list, WhatsApp shop.
 - The open pickup card shows the date, slot, address, the delivery man coming, the estimate, and "Delivery around {date}" (OQ-93).
 - Status words: a pickup with a delivery man and an order out for delivery both show "In progress" ("চলমান", OQ-99).
+- An "Install the app" card above it (OQ-119): one tap on Android Chrome, the steps on iPhone Safari, nothing elsewhere or once installed; "Not now" hides it on that phone.
 - A "Turn on notifications" card ("Turn on" / "Not now"; "Not now" is remembered on this phone) until the phone has notifications on; hidden when the phone cannot do push or the shop has no push keys (OQ-96).
 - Reqs: REQ-PK-01, REQ-CU-03.
 

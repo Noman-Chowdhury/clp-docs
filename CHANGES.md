@@ -37,3 +37,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-19 | 20 Dec 2026 | Delivery man adds orders (own pickup) and sees "My cash" (OQ-115, OQ-116) | Noman (shop) | 02 (bottom nav), 07, open-questions | In docs |
 | CR-20 | 20 Dec 2026 | Delivery men take open pickups and deliveries themselves (OQ-117) | Noman (shop) | 06, 07, open-questions | In docs |
 | CR-21 | 21 Dec 2026 | Delivery man: count clothes from "My pickups"; pickup/delivery filter on Today (OQ-118) | Noman (shop) | 02, open-questions | In docs |
+| CR-22 | 21 Dec 2026 | "Install the app" card on Today and the customer's Home (OQ-119) | Noman (shop) | 02, open-questions | In docs |

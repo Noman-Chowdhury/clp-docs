@@ -11,9 +11,10 @@ Canvas artboard names are given in brackets.
 - Header: date, delivery man name, online/offline dot.
 - Counters: pickups, deliveries, cash in hand. On the owner's and counter's Today they count all delivery men together (OQ-92).
 - Task cards (pickup = blue, delivery = green): address, slot or token, amount due, call button, main action.
+- A filter All / Pickups / Deliveries (with the number of each) narrows his tasks and the Open work list (OQ-118).
 - Done tasks greyed with result ("Delivered · Guard Karim · Cash 820").
 - An open pickup card shows "Delivery around {date}" (or "No delivery date yet") with "Change date": a date from the later of the pickup date and today, up to 60 days ahead; the customer gets a push (OQ-95, OQ-96). The staff Pickups card has the same control.
-- A "My pickups" card opens his own Pickups screen: his open pickups on any day, with "Change date" only (OQ-97).
+- A "My pickups" card opens his own Pickups screen: his open pickups on any day, with "Change date" and "Give up"; a pickup due today or earlier also has "Count clothes" and "Failed" (OQ-97, OQ-118).
 - Bottom nav: Today, New order, My cash, Profile.
 - Delivery man: "New order" = customer, then the pickup form for himself (OQ-115); "My cash" = money collected and not yet handed in, and past hand-ins (OQ-116).
 - Reqs: REQ-PK-05, REQ-NT-01.

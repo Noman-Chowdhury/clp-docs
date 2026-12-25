@@ -111,7 +111,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - Looks like a full website, not an app screen (Noman, 19 Dec 2026). Desktop and phone layouts.
 - Top bar: shop name and area, links to the sections (desktop), language switch.
 - Hero: a headline about the service, a short line, "Request pickup" (→ customer pickup form) and "See prices"; "Free pickup and delivery" when the delivery charge is 0; washing and iron days. When the owner set banner images they replace the hero: the pictures whole in a slider, with the two buttons and the days in a strip under them (OQ-126); else the headline with a drawn picture of clothes. Running offers (OQ-110) make the hero a slider: the hero first, then one slide per offer (picture, title, text, "till" date).
-- How it works (3 steps); pickup times.
+- How it works (3 steps; the owner can change each step's text in admin, OQ-127); pickup times.
 - Price list: one category at a time (buttons), as a table of item × service (only the services the category has a price for; "–" where none); a search box finds an item in every category.
 - Contact band: address, call, WhatsApp, map link; footer with © and a small "Staff login" link.
 - On a phone, "Request pickup" stays at the bottom once the hero's button has scrolled away.

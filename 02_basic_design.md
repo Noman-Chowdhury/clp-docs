@@ -26,7 +26,7 @@ Canvas artboard names are given in brackets.
 - Customer card: name · phone (if known), "Old/New", address, source + customer's estimate.
 - Category tabs → service chips → item rows with − / + steppers; unit shown for kuchi / sq ft.
 - Damage / note field (photo optional).
-- Footer: item count, delivery date (pre-filled, changeable on a calendar; a date before the normal date shows "Express · +{x} tk", OQ-105, in place of urgent; two rows, Washing and Iron, when the count will make two orders, OQ-89, OQ-90), total, Save.
+- Footer: item count, delivery date (pre-filled, changeable on a calendar; Express is a switch, off by default; off = normal date or later, on = the earliest express date or later, up to the day before the normal date, shows "Express · +{x} tk", OQ-105, OQ-121, in place of urgent; two rows, Washing and Iron, when the count will make two orders, OQ-89, OQ-90), total, Save.
 - Home count (delivery man): "Deliver to" row, first the pickup address; "Change" picks another of the customer's addresses or adds a new one (OQ-104). Both orders of a split count get it.
 - Reqs: REQ-OR-01..04, REQ-PK-02.
 
@@ -44,6 +44,7 @@ Canvas artboard names are given in brackets.
 ### SCR-05 Work board — counter [Process]
 - Tabs: New · Washing · Ironing · Ready (with counts; New = `received`, OQ-31). Cards: token, lines, note, delivery date (overdue red, OQ-36).
 - One main action per card to move to the next step. New: "Start washing" / "Iron only". Washing: "Send to iron" / "Ready, no iron" (OQ-32). Ready: "Send ready message" (WhatsApp, OQ-35).
+- Every move first asks "Token {token}: {from} → {to}. Sure?" (OQ-120). Each card shows its current stage (chip plus New → Washing → Ironing → Ready, the current one filled) and "Move back one step" (Washing → New, Ironing → Washing, Ready → Ironing while no delivery task is open). The delivery man also has this board (New, Washing, Ironing).
 - Reqs: REQ-PR-01, REQ-PR-02.
 
 ### SCR-06 Deliver — delivery man [Delivery]

@@ -44,3 +44,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-26 | 25 Dec 2026 | Friendlier customer clothes picker (for whom, grouped, plain price) and Express chosen before the date (OQ-123) | Noman (shop) | 02, open-questions | In docs |
 | CR-27 | 25 Dec 2026 | Brand colors from the logo (no yellow); refreshed website and Today screen; Express switch hidden when not offered (OQ-124) | Noman (shop) | 02, open-questions | In docs |
 | CR-28 | 25 Dec 2026 | Desktop layout for the staff and customer panels (OQ-125) | Noman (shop) | 02, open-questions | In docs |
+| CR-29 | 25 Dec 2026 | Landing banners replace the default hero and show whole (OQ-126) | Noman (shop) | 02, open-questions | In docs |

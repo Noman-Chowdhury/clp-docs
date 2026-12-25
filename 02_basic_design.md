@@ -89,7 +89,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - Reqs: REQ-PK-01, REQ-CU-03.
 
 ### SCR-21 Ask for pickup [CustPickup]
-- Address (saved, changeable), day, delivery date on a calendar (normal date pre-filled; an earlier date shows "Express" with each service's extra a piece, and the estimated extra when there is an estimate, OQ-105), optional item estimate: service chips first (with the pieces chosen), a search box, then one row per item with steppers (OQ-122), and the estimated total ("final after counting"), note. No time slot for now (OQ-98).
+- Address (saved, changeable), day, delivery date on a calendar (normal date pre-filled; an earlier date shows "Express" with each service's extra a piece, and the estimated extra when there is an estimate, OQ-105), optional item estimate: service buttons first ("What should we clean?"), a "for whom" row, a search box, items grouped under Men, Women… with a plain price and steppers, the estimated total in the footer (OQ-122, OQ-123). Express is a switch above the delivery date (OQ-121, OQ-123), and the estimated total ("final after counting"), note. No time slot for now (OQ-98).
 - Reqs: REQ-PK-01, REQ-PK-02. Details: OQ-80.
 
 ### SCR-22 Track order [CustTrack]

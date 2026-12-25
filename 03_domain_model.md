@@ -24,7 +24,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 - Has many `CustomerAddress`, `Order`. Login only when phone present: phone + 4-digit PIN (`pin_hash`, null until set; OQ-107), or a code over WhatsApp when that login is on; then a session on the shop's address (OQ-77, OQ-78, CR-11).
 
 ### Offer
-`shop_id, title_en, title_bn?, body_en?, body_bn?, image_path, ends_on? (date), is_active, sort`
+`shop_id, title_en, title_bn?, body_en?, body_bn?, details_en?, details_bn? (text, up to 2000, OQ-129), image_path, ends_on? (date), is_active, sort`
 - Shown on the landing page hero while active and not past `ends_on` (shop calendar), up to 5 by `sort` (OQ-110).
 
 ### CustomerOtp

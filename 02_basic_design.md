@@ -121,6 +121,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 
 ## Shared UI rules
 - Colors come from the shop's logo blues; no yellow or amber anywhere (OQ-124).
+- From 1024 px wide (OQ-125): staff panel with a side menu, customer panel with a top menu, the screen in a centred column; below that, the phone layout.
 - Touch targets ≥ 44 px; primary action bottom, thumb reach.
 - Numbers in Latin digits by default (setting for Bangla digits later).
 - Loading: skeletons, never blank screens. Actions: optimistic, with undo where safe.

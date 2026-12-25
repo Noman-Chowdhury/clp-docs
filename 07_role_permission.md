@@ -35,7 +35,7 @@ Status: Draft v0.1 · 10 Dec 2026
 | Order: change delivery address, until delivered or cancelled; a new address is saved to the customer (OQ-104) | ✓ | ✓ | at home count and the order he counted until the shop check; orders on his delivery task | own |
 | Count check at shop | ✓ | ✓ | — | — |
 | Resolve count mismatch | ✓ | — | — | — |
-| Move processing status | ✓ | ✓ | — | — |
+| Move processing status, one step back included (OQ-120) | ✓ | ✓ | ✓ | — |
 | Assign delivery | ✓ | ✓ | — | — |
 | Deliver (handover) | ✓ | ✓ (at shop) | own tasks | — |
 | Record cash / bKash-later / due at delivery | ✓ | ✓ | own tasks | — |

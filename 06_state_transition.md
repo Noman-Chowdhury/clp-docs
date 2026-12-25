@@ -26,11 +26,14 @@ Roles: O owner · C counter · D delivery man (assigned) · U customer · S syst
 | `picked_up` | `received` | C, O | Shop count = home count on every line |
 | `picked_up` | `count_mismatch` | S | Any line differs (BR-09) |
 | `count_mismatch` | `received` | O | Owner accepts shop count (lines updated, audit) |
-| `received` | `washing` | C, O | Not for an iron-only order (OQ-88) |
-| `received` | `ironing` | C, O | Iron-only orders skip washing |
-| `washing` | `ironing` | C, O | — |
-| `ironing` | `ready` | C, O | Notify customer (NT-02) |
-| `washing` | `ready` | C, O | Service needs no ironing |
+| `received` | `washing` | C, O, D | Not for an iron-only order (OQ-88) |
+| `received` | `ironing` | C, O, D | Iron-only orders skip washing |
+| `washing` | `ironing` | C, O, D | — |
+| `ironing` | `ready` | C, O, D | Notify customer (NT-02) |
+| `washing` | `ready` | C, O, D | Service needs no ironing |
+| `washing` | `received` | C, O, D | One step back (OQ-120) |
+| `ironing` | `washing` | C, O, D | One step back; an iron-only order goes to `received` (OQ-120) |
+| `ready` | `ironing` | C, O, D | One step back; no open delivery task (OQ-120) |
 | `ready` | `out_for_delivery` | O, C, D (takes it himself, OQ-117) | Delivery Task assigned |
 | `out_for_delivery` | `delivered` | D | Handover + payment choice (BR-11) |
 | `out_for_delivery` | `ready` | D, O | Failed delivery, reason required; or D gives it up (OQ-117) |

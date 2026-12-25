@@ -40,3 +40,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-22 | 21 Dec 2026 | "Install the app" card on Today and the customer's Home (OQ-119) | Noman (shop) | 02, open-questions | In docs |
 | CR-23 | 25 Dec 2026 | Status moves ask "Sure?", show the current stage, can go one step back, and the delivery man moves status too (OQ-120) | Noman (shop) | 02, 06, 07, open-questions | In docs |
 | CR-24 | 25 Dec 2026 | Express is a switch, no longer worked out from the date alone (OQ-121) | Noman (shop) | 02, open-questions | In docs |
+| CR-25 | 25 Dec 2026 | Customer pickup estimate: service first, search, one row per item (OQ-122) | Noman (shop) | 02, open-questions | In docs |

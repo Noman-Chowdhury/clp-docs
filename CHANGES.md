@@ -47,3 +47,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-29 | 25 Dec 2026 | Landing banners replace the default hero and show whole (OQ-126) | Noman (shop) | 02, open-questions | In docs |
 | CR-30 | 25 Dec 2026 | The owner can change the "How it works" texts (OQ-127) | Noman (shop) | 02, open-questions | In docs |
 | CR-31 | 25 Dec 2026 | Offer pictures without shade; a page for each offer (OQ-128, OQ-129) | Noman (shop) | 02, 03, 09, open-questions | In docs |
+| CR-32 | 25 Dec 2026 | Owner admin in English by default, with a Bangla switch (OQ-130) | Noman (shop) | 02, 09, open-questions | In docs |

@@ -117,7 +117,7 @@ Areas: AU auth/roles · ST settings · CU customer · PK pickup · OR order · C
 
 | ID | Requirement | P |
 |---|---|---|
-| REQ-SY-01 | Bangla and English UI, switchable per user. | M |
+| REQ-SY-01 | Bangla and English UI, switchable per user (the owner admin: per browser, English first, OQ-130). | M |
 | REQ-SY-02 | PWA installable; delivery man actions work offline and sync later. | M |
 | REQ-SY-03 | Every state change and money action is audit-logged (who, when, before/after). | M |
 | REQ-SY-04 | Main screens interactive in < 2.5 s on a mid-range Android over 4G; taps respond < 100 ms (optimistic UI). | M |

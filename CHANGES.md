@@ -42,3 +42,4 @@ Small wording or UI-only changes: a one-line CR is enough.
 | CR-24 | 25 Dec 2026 | Express is a switch, no longer worked out from the date alone (OQ-121) | Noman (shop) | 02, open-questions | In docs |
 | CR-25 | 25 Dec 2026 | Customer pickup estimate: service first, search, one row per item (OQ-122) | Noman (shop) | 02, open-questions | In docs |
 | CR-26 | 25 Dec 2026 | Friendlier customer clothes picker (for whom, grouped, plain price) and Express chosen before the date (OQ-123) | Noman (shop) | 02, open-questions | In docs |
+| CR-27 | 25 Dec 2026 | Brand colors from the logo (no yellow); refreshed website and Today screen; Express switch hidden when not offered (OQ-124) | Noman (shop) | 02, open-questions | In docs |

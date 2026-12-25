@@ -117,8 +117,10 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - On a phone, "Request pickup" stays at the bottom once the hero's button has scrolled away.
 - Language switch bn/EN. Loading skeleton; "Shop not found" for an unknown address.
 - Reqs: REQ-CU-03. Details: OQ-106.
+- Look (OQ-124): the logo's blues only, no yellow; the hero closes with the logo's water lines.
 
 ## Shared UI rules
+- Colors come from the shop's logo blues; no yellow or amber anywhere (OQ-124).
 - Touch targets ≥ 44 px; primary action bottom, thumb reach.
 - Numbers in Latin digits by default (setting for Bangla digits later).
 - Loading: skeletons, never blank screens. Actions: optimistic, with undo where safe.

@@ -66,7 +66,7 @@ Canvas artboard names are given in brackets.
 - SCR-09 Customers list + detail (orders, due).
 - SCR-10 Staff (add, role, disable, reset password) — owner admin page (OQ-109).
 - SCR-13 Profile (staff): own name, phone, role; change password; language; logout (OQ-108).
-- SCR-14 Offers — owner admin page: picture, title, text, end date, show/hide, order (OQ-110). Customers (owner admin): find by phone, reset PIN (OQ-107).
+- SCR-14 Offers — owner admin page: picture, title, text, end date, show/hide, order (OQ-110). Customers (owner admin): find by phone, reset PIN (OQ-107). Also a long text in Bangla and English for the offer's own page (OQ-129).
 - Dashboard and order board — owner admin (OQ-114): today's figures, orders per step, late and mismatch orders; drag a card to the next work-board step.
 - SCR-11 Price list (category × item × service × unit) — built with Filament.
 - SCR-12 Settings (shop profile, delivery charge, turnaround days, Express cut-off and ready-by times (OQ-105), slots, token start, the landing page's banners, map link and "How it works" texts (OQ-127)). Each service has its Express amount a piece (OQ-101).
@@ -110,7 +110,7 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - At `/` on the shop's web address, no login (OQ-106). The staff app is at `/staff`; the customer app at `/c`.
 - Looks like a full website, not an app screen (Noman, 19 Dec 2026). Desktop and phone layouts.
 - Top bar: shop name and area, links to the sections (desktop), language switch.
-- Hero: a headline about the service, a short line, "Request pickup" (→ customer pickup form) and "See prices"; "Free pickup and delivery" when the delivery charge is 0; washing and iron days. When the owner set banner images they replace the hero: the pictures whole in a slider, with the two buttons and the days in a strip under them (OQ-126); else the headline with a drawn picture of clothes. Running offers (OQ-110) make the hero a slider: the hero first, then one slide per offer (picture, title, text, "till" date).
+- Hero: a headline about the service, a short line, "Request pickup" (→ customer pickup form) and "See prices"; "Free pickup and delivery" when the delivery charge is 0; washing and iron days. When the owner set banner images they replace the hero: the pictures whole in a slider, with the two buttons and the days in a strip under them (OQ-126); else the headline with a drawn picture of clothes. Running offers (OQ-110) make the hero a slider: the hero first, then one slide per offer: the picture whole with no shade, and under it the "till" date, title, text, "Request pickup" and "Details" (OQ-128).
 - How it works (3 steps; the owner can change each step's text in admin, OQ-127); pickup times.
 - Price list: one category at a time (buttons), as a table of item × service (only the services the category has a price for; "–" where none); a search box finds an item in every category.
 - Contact band: address, call, WhatsApp, map link; footer with © and a small "Staff login" link.
@@ -118,6 +118,11 @@ The customer app is at `/c` on the shop's web address (OQ-78). The staff app is 
 - Language switch bn/EN. Loading skeleton; "Shop not found" for an unknown address.
 - Reqs: REQ-CU-03. Details: OQ-106.
 - Look (OQ-124): the logo's blues only, no yellow; the hero closes with the logo's water lines.
+
+### SCR-31 Offer page (public)
+- At `/offers/{id}` (OQ-129), no login: shop name (home) and language switch; the offer's picture, last day, title, short text and long text; "Request pickup", WhatsApp and phone; back to the website.
+- An offer that is hidden, ended or unknown: "This offer is not running any more".
+- Loading, error and "Shop not found" as on SCR-30. Reqs: REQ-CU-03.
 
 ## Shared UI rules
 - Colors come from the shop's logo blues; no yellow or amber anywhere (OQ-124).

@@ -12,6 +12,7 @@ Conventions: every business table has `id` (ULID), `shop_id` (FK, indexed), `cre
 - `settings.slip_width_mm`: 58 or 80, default 58; printed slip width (OQ-05).
 - `settings.banner_paths`: up to 5 landing page banner images on the public disk, in order (OQ-106, CR-14).
 - `settings.map_url`: a map link (https) shown on the landing page; empty = no map (OQ-106, CR-14).
+- `settings.how_steps`: the owner's "How it works" texts, 3 entries of `{bn, en}`, each up to 200 characters; empty = the standard text (OQ-127, CR-30).
 - `host`: the shop's web address for the customer app (subdomain or own domain, unique, OQ-78, CR-11).
 
 ### User (staff)

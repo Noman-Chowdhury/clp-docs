@@ -69,7 +69,7 @@ Canvas artboard names are given in brackets.
 - SCR-14 Offers — owner admin page: picture, title, text, end date, show/hide, order (OQ-110). Customers (owner admin): find by phone, reset PIN (OQ-107).
 - Dashboard and order board — owner admin (OQ-114): today's figures, orders per step, late and mismatch orders; drag a card to the next work-board step.
 - SCR-11 Price list (category × item × service × unit) — built with Filament.
-- SCR-12 Settings (shop profile, delivery charge, turnaround days, Express cut-off and ready-by times (OQ-105), slots, token start). Each service has its Express amount a piece (OQ-101).
+- SCR-12 Settings (shop profile, delivery charge, turnaround days, Express cut-off and ready-by times (OQ-105), slots, token start, the landing page's banners, map link and "How it works" texts (OQ-127)). Each service has its Express amount a piece (OQ-101).
 
 ## Customer app
 
